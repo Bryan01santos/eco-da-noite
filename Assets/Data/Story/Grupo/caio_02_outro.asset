@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: caio_02_outro
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 11400000, guid: 72f0240ee58fb894bbc3b124ddcf1c0d, type: 2}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: Eu fico de olho no fogo. Vai, e traz a Lena inteira de volta.
+  fundo: {fileID: 0}
+  desvios: []
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: 
+  consequencias: []
+  proximo: {fileID: 0}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas:
+  - texto: Pedir um conselho
+    destino: {fileID: 11400000, guid: ef1525cfe4e84e242b6132a09a52029f, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  - texto: "T\xE1 bom. At\xE9 j\xE1."
+    destino: {fileID: 0}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

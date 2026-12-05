@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: 035_pego
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 0}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: "Uma m\xE3o gelada fecha sobre o seu ombro. No seu ouvido, a voz da Luana
+    sussurra: \u201CAchei voc\xEA.\u201D"
+  fundo: {fileID: 21300000, guid: 5b1df630ff5b7434e9c78b66eb791d79, type: 3}
+  desvios: []
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 11400000, guid: db29081c9628eeb46a3ddf2e7b52251c, type: 2}
+  avisoMariposa: Lena morreu.
+  evento: som:susto
+  consequencias: []
+  proximo: {fileID: 0}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 1

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: pego_lena_escapou
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 0}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: Lena se debate, o casaco rasga e ela cai livre na neve. A criatura recua,
+    guinchando com a voz da Luana.
+  fundo: {fileID: 0}
+  desvios: []
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: "Lena escapou, mas se feriu. N\xE3o haver\xE1 outra chance."
+  evento: 
+  consequencias:
+  - tipo: 3
+    texto: 
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  - tipo: 0
+    texto: escapou_do_eco
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  - tipo: 7
+    texto: eco_repelido
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  proximo: {fileID: 11400000, guid: 32d7bef38dc8fee41a13be7bf191637e, type: 2}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

@@ -1,0 +1,35 @@
+// Mapa da área EXTERNA (1 letra = 1 metro). A primeira linha de mapa é o TOPO.
+// Linhas que começam com // são comentários. Depois de editar, rode "Eco da Noite > 1. Montar o jogo".
+//   .  neve        =  trilha         ~  lago congelado (dá para andar, mas o gelo range e faz barulho)
+//   #  rochedo     T  pinheiro       A  araucária        r  pedra
+// Pousada, casa do gerador, fogueira, postes e personagens são posicionados em MontarJogo.Exterior.cs.
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+T.T.T.T.T.T.T.T.T.T.T.T.T.T.T.T.T.T.T.TT
+TT.######.........==........T..........T
+T..##..T#.........==................A.TT
+TT................==...................T
+T...r.............==....A.............TT
+TT........A.......==...................T
+T.................==..............r...TT
+TT................=============........T
+T.....A...........=============.......TT
+TT................==...................T
+T.................==.......r..........TT
+TT................==...................T
+T.................==.............T....TT
+TT...A............==...A...............T
+T.................==..................TT
+TT................==.........T.........T
+T............=======..............A...TT
+TT................==.....T.............T
+T.................==..................TT
+TT.........r......=======............T.T
+T.................==..................TT
+TT..~~~~.......T..==...........A.......T
+T..~~~~~~.........==..................TT
+TT.~~~~~~.................A............T
+T..~~~~~~...T.........r............A..TT
+TT..~~~~...............................T
+T.....................................TT
+TT.T.T.T.T.T.T.T.T.T.T.T.T.T.T.T.T.T.T.T
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT

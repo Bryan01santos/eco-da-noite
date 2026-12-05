@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: 004_sala_lena
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 11400000, guid: db29081c9628eeb46a3ddf2e7b52251c, type: 2}
+  expressao: 3
+  texto: "Obrigada por virem. Eu n\xE3o ia aguentar passar essa noite sozinha."
+  fundo: {fileID: 3713921863297677870, guid: fdd2589d7cb078f48b580e5039d48e93, type: 3}
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  proximo: {fileID: 11400000, guid: fa8d574d72434ec489bace7d41b5f227, type: 2}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

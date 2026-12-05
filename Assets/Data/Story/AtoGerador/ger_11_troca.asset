@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: ger_11_troca
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 0}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: "Fus\xEDvel novo no painel. Com a chave de vela, a vela carbonizada sai
+    e a nova entra no lugar. Voc\xEA sobe a chave geral de novo."
+  fundo: {fileID: 0}
+  desvios: []
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: 
+  consequencias:
+  - tipo: 2
+    texto: 
+    item: {fileID: 11400000, guid: 822bbc543fd177642a3a74afb16ef0fd, type: 2}
+    personagem: {fileID: 0}
+  - tipo: 2
+    texto: 
+    item: {fileID: 11400000, guid: 719a7ae86e5fa484aa46f80434962958, type: 2}
+    personagem: {fileID: 0}
+  - tipo: 0
+    texto: fusivel_trocado
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  - tipo: 0
+    texto: vela_trocada
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  - tipo: 6
+    texto: Ligue o gerador
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  proximo: {fileID: 11400000, guid: 7b2ff2f2dcaa8a64ba8fd24226fb087c, type: 2}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

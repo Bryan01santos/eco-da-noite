@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: ext_03_falta_chave
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 11400000, guid: db29081c9628eeb46a3ddf2e7b52251c, type: 2}
+  falaQuemJoga: 1
+  expressao: 2
+  texto: "A vela. Agora falta a chave de vela, no arm\xE1rio de ferramentas da casinha."
+  fundo: {fileID: 0}
+  desvios:
+  - nota: "Tudo na m\xE3o e o Seu Valdir ainda n\xE3o deu a dica"
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: pegou_chave_vela
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 0
+      flag: pegou_fusivel
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 1
+      flag: valdir_conversa3
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 1
+      flag: valdir_dormindo
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: 5d6b451c039d53445af099efb651ba1a, type: 2}
+  - nota: "Tudo na m\xE3o"
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: pegou_chave_vela
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 0
+      flag: pegou_fusivel
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: 7522a24fc3b6a36458421707acb695e6, type: 2}
+  - nota: "Falta s\xF3 o fus\xEDvel"
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: pegou_chave_vela
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: bd5da614e3c64694cbc72be96ffd8cfa, type: 2}
+  - nota: "O Seu Valdir ainda n\xE3o falou da vela"
+    condicoes:
+    - tipo: 0
+      nao: 1
+      flag: valdir_conversa2
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: e2a674bde09fb4949b8383672d64b01e, type: 2}
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: 
+  consequencias:
+  - tipo: 6
+    texto: "Abra o arm\xE1rio da casinha: a chave de vela est\xE1 l\xE1 dentro"
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  proximo: {fileID: 11400000, guid: 8ca42a89c28567843aeb9a374cf236f5, type: 2}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

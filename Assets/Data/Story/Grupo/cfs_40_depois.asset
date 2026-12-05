@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: cfs_40_depois
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 11400000, guid: 72f0240ee58fb894bbc3b124ddcf1c0d, type: 2}
+  falaQuemJoga: 0
+  expressao: 2
+  texto: "Vai l\xE1. Eu cuido do fogo. Dessa vez eu n\xE3o saio daqui."
+  fundo: {fileID: 0}
+  desvios:
+  - nota: 'Gerador sem conserto: pergunta dele'
+    condicoes:
+    - tipo: 0
+      nao: 1
+      flag: gerador_ligado
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 0
+      flag: peca_perdida
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: 93ec6d142493ca44b921c193ae74b7fc, type: 2}
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: 
+  consequencias: []
+  proximo: {fileID: 0}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas:
+  - texto: Pedir um conselho
+    destino: {fileID: 11400000, guid: ef1525cfe4e84e242b6132a09a52029f, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes:
+    - tipo: 0
+      nao: 1
+      flag: gerador_ligado
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    avisoMariposa: 
+    consequencias: []
+  - texto: Esperar o amanhecer aqui, perto do fogo
+    destino: {fileID: 11400000, guid: 53e03c63073834f48afb5a6d4bbc1e32, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes:
+    - tipo: 0
+      nao: 1
+      flag: gerador_ligado
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    avisoMariposa: 
+    consequencias: []
+  - texto: Vamos em frente.
+    destino: {fileID: 0}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

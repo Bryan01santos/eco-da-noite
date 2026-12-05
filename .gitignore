@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------
+# Unity: pastas que o editor recria sozinho (não vão para o Git)
+# ---------------------------------------------------------------
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Capturas de tela brutas (as usadas no README ficam em docs/screenshots)
+/Screenshots/
+
+# Pacote gerado pelo menu "Eco da Noite > 5. Exportar projeto"
+/EcoDaNoite_projeto.zip
+
+# Arquivos de IDE gerados pelo Unity
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Controle de versão do Unity (Plastic), usado em paralelo pelo grupo
+.plastic/
+ignore.conf
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Builds e pacotes
+*.apk
+*.aab
+*.unitypackage
+crashlytics-build.properties
+sysinfo.txt

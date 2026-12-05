@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: perda_03_chave_vela
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 0}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: "A chave de vela estava com quem a criatura levou. Sem ela, a vela velha
+    n\xE3o sai do motor."
+  fundo: {fileID: 0}
+  desvios:
+  - nota: "Algu\xE9m ainda tem a chave de vela"
+    condicoes:
+    - tipo: 2
+      nao: 0
+      flag: 
+      item: {fileID: 11400000, guid: 842c83eaaea178b4c8fd744311c21777, type: 2}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: 2aa2191f556d8cf46893259f47d3c9c7, type: 2}
+  - nota: "Ningu\xE9m pegou a chave de vela"
+    condicoes:
+    - tipo: 0
+      nao: 1
+      flag: pegou_chave_vela
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: 2aa2191f556d8cf46893259f47d3c9c7, type: 2}
+  - nota: "A vela j\xE1 foi trocada"
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: vela_trocada
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: 2aa2191f556d8cf46893259f47d3c9c7, type: 2}
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: "Uma pe\xE7a do gerador se perdeu na mata."
+  evento: 
+  consequencias:
+  - tipo: 0
+    texto: peca_perdida
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  - tipo: 6
+    texto: "Sem a pe\xE7a, n\xE3o h\xE1 conserto: fale com o Caio na fogueira"
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  proximo: {fileID: 0}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

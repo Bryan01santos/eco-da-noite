@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac12cbf8715816742acc26f419bee814, type: 3}
+  m_Name: lena
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  id: lena
+  nome: Lena
+  cor: {r: 0.76862746, g: 0.3137255, b: 0.36078432, a: 1}
+  tratamento: guria
+  retratoNeutro: {fileID: 21300000, guid: 46c0845e45040534eab3097d850c4c39, type: 3}
+  retratoMedo: {fileID: 21300000, guid: 5f1875c03d3857c47b7606fef340fec1, type: 3}
+  retratoDeterminado: {fileID: 21300000, guid: 302ec7f20d0dc8e4aaf6e2b6ee4748bf, type: 3}
+  retratoTriste: {fileID: 21300000, guid: 618c7a10075d91f44bf4af0f26c14eb9, type: 3}

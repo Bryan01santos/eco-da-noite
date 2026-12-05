@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: bia_21_conta_tudo
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 11400000, guid: 1ac9981a0fd49f54dafd68b5176f99e7, type: 2}
+  falaQuemJoga: 0
+  expressao: 3
+  texto: "Escuta, antes que eu apague... O fus\xEDvel de reserva t\xE1 no dep\xF3sito,
+    a chave no meu casaco. A vela nova, na caminhonete, l\xE1 no norte. E a chave
+    de vela... no arm\xE1rio da casinha. O cadeado... n\xE3o lembro..."
+  fundo: {fileID: 0}
+  desvios:
+  - nota: "J\xE1 contou tudo (conversa 3)"
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: valdir_conversa3
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: c42dca94c0127f441882a7cdc414648b, type: 2}
+  - nota: "J\xE1 contou da vela (conversa 2)"
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: valdir_conversa2
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: b9ef66d04d478544585e798940d33917, type: 2}
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: 
+  consequencias:
+  - tipo: 0
+    texto: valdir_conversa1
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  - tipo: 0
+    texto: valdir_conversa2
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  - tipo: 6
+    texto: "Junte o fus\xEDvel, a vela e a chave de vela"
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  proximo: {fileID: 11400000, guid: 444dc8ee149ed6644a555c62b33f6778, type: 2}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

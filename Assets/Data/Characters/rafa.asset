@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac12cbf8715816742acc26f419bee814, type: 3}
+  m_Name: rafa
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  id: rafa
+  nome: Rafa
+  cor: {r: 0.24705882, g: 0.6627451, b: 0.7019608, a: 1}
+  tratamento: guri
+  retratoNeutro: {fileID: 21300000, guid: 39e4d71879ffc1642967b88344ac2bd8, type: 3}
+  retratoMedo: {fileID: 21300000, guid: 98e9460fe76421f44b6853a2eb2d30e8, type: 3}
+  retratoDeterminado: {fileID: 21300000, guid: 541baf95730de8641bc458d86a03e10d, type: 3}
+  retratoTriste: {fileID: 21300000, guid: f1859a4ab0323084fa4a3628c2e5424b, type: 3}

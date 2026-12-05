@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: 028_final_escolha
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 11400000, guid: db29081c9628eeb46a3ddf2e7b52251c, type: 2}
+  falaQuemJoga: 0
+  expressao: 1
+  texto: "Decida r\xE1pido!"
+  fundo: {fileID: 21300000, guid: fc656fec3dade8542b33d37141508a79, type: 3}
+  desvios: []
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: 
+  consequencias: []
+  proximo: {fileID: 0}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas:
+  - texto: Puxar o Rafa para perto do fogo
+    destino: {fileID: 11400000, guid: 2fafed9574f4ed9418384a4dd11c3503, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  - texto: Apontar a lanterna para a criatura
+    destino: {fileID: 11400000, guid: 55d4c8c6be9665845a18a65ea0aa5faa, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: sabe_da_luz
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  - texto: Todo mundo para dentro da pousada!
+    destino: {fileID: 11400000, guid: f07b65376804ff14bbee2b7fce8d1d88, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  tempoLimite: 6
+  seTempoAcabar: {fileID: 11400000, guid: a4fdc18d4cafe2c4e95dc1107a0b9867, type: 2}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

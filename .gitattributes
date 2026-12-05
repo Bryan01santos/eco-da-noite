@@ -1,0 +1,20 @@
+# Texto: o Git normaliza as quebras de linha
+* text=auto
+*.cs text diff=csharp
+*.md text
+*.txt text
+*.json text
+# Arquivos YAML do Unity (cenas, prefabs, assets): texto, mas sem merge automático
+*.unity text merge=binary
+*.prefab text merge=binary
+*.asset text merge=binary
+*.meta text
+# Binários
+*.png binary
+*.jpg binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.pdf binary

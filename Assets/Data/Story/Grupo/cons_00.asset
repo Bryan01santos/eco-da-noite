@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: cons_00
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 11400000, guid: 72f0240ee58fb894bbc3b124ddcf1c0d, type: 2}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: "Ela n\xE3o enxerga, {nome}. Ela escuta. Anda devagar, n\xE3o corre \xE0
+    toa e s\xF3 acende a lanterna quando precisar."
+  fundo: {fileID: 0}
+  desvios:
+  - nota: "Ainda n\xE3o viu o gerador"
+    condicoes:
+    - tipo: 0
+      nao: 1
+      flag: gerador_diagnosticado
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 1
+      flag: valdir_conversa1
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: ff69653c4b4d59a4e9bd7c93e7debc8e, type: 2}
+  - nota: "Procurando a chave do dep\xF3sito"
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: valdir_conversa1
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 1
+      flag: pegou_chave_deposito
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: 8649b8bbe3538484abc293afb2f3308b, type: 2}
+  - nota: Precisa da vela
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: valdir_conversa2
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 1
+      flag: pegou_vela
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: a2e9a7f3cbc79b646a427b08c14c6f8a, type: 2}
+  - nota: Precisa da chave de vela
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: valdir_conversa2
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 1
+      flag: armario_aberto
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: 17c3f014cdcd4104680a910d98a9dd9b, type: 2}
+  - nota: "Com as pe\xE7as e sem a dica da chave geral"
+    condicoes:
+    - tipo: 0
+      nao: 1
+      flag: dica_chave_geral
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 2
+      nao: 0
+      flag: 
+      item: {fileID: 11400000, guid: 822bbc543fd177642a3a74afb16ef0fd, type: 2}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 0
+      flag: pegou_vela
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 0
+      flag: pegou_chave_vela
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: b7acae634223ac348a664c68d21cce82, type: 2}
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: 
+  consequencias: []
+  proximo: {fileID: 0}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas:
+  - texto: Valeu, Caio.
+    destino: {fileID: 0}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: amg_rafa_02_foto
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 11400000, guid: a693e4f5df5beac49a1d8a7a8c60a012, type: 2}
+  falaQuemJoga: 0
+  expressao: 2
+  texto: "Tr\xEAs, um, sete. T\xE1 na foto. D\xE1 pra abrir aquele arm\xE1rio sem
+    fazer barulho nenhum."
+  fundo: {fileID: 0}
+  desvios: []
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: 
+  consequencias: []
+  proximo: {fileID: 0}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas:
+  - texto: "Tratar o ferimento de Rafa com o kit (s\xF3 d\xE1 uma vez)"
+    destino: {fileID: 11400000, guid: d168d654127fd4c4bb92b48dfd1294a5, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes:
+    - tipo: 5
+      nao: 0
+      flag: 
+      item: {fileID: 0}
+      personagem: {fileID: 11400000, guid: f27eb5ce1f565d9409252fd500dfc87e, type: 2}
+    - tipo: 1
+      nao: 0
+      flag: 
+      item: {fileID: 11400000, guid: 9d948e9282a72d54eb867270c14e8f18, type: 2}
+      personagem: {fileID: 0}
+    - tipo: 4
+      nao: 0
+      flag: 
+      item: {fileID: 0}
+      personagem: {fileID: 11400000, guid: a693e4f5df5beac49a1d8a7a8c60a012, type: 2}
+    avisoMariposa: 
+    consequencias: []
+  - texto: Entregar os seus itens
+    destino: {fileID: 11400000, guid: 81fe10691e5e40d4b9e3358f7ee30eee, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes:
+    - tipo: 6
+      nao: 0
+      flag: 
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    avisoMariposa: 
+    consequencias: []
+  - texto: Nada. Vamos em frente.
+    destino: {fileID: 0}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

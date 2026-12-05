@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: val_14_c1
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 11400000, guid: 1ac9981a0fd49f54dafd68b5176f99e7, type: 2}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: "A chave do dep\xF3sito t\xE1 no bolso do meu casaco, no cabideiro da entrada."
+  fundo: {fileID: 0}
+  desvios: []
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: 
+  consequencias:
+  - tipo: 0
+    texto: valdir_conversa1
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  - tipo: 6
+    texto: "Pegue o fus\xEDvel no dep\xF3sito (chave no casaco do zelador)"
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  proximo: {fileID: 0}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas:
+  - texto: Perguntar da Luana
+    destino: {fileID: 11400000, guid: b70099274fd515f4fac7b20ec867f065, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes:
+    - tipo: 5
+      nao: 0
+      flag: 
+      item: {fileID: 0}
+      personagem: {fileID: 11400000, guid: db29081c9628eeb46a3ddf2e7b52251c, type: 2}
+    avisoMariposa: 
+    consequencias: []
+  - texto: Ir buscar a chave
+    destino: {fileID: 11400000, guid: 3e505230d1da9cb4a9a122d9880850ea, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: cas_01_armario
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 0}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: "Um arm\xE1rio de ferramentas de metal, trancado com um cadeado de tr\xEAs
+    n\xFAmeros. A madeira em volta est\xE1 cheia de riscos que n\xE3o d\xE1 para
+    ler no escuro. Sem o c\xF3digo, s\xF3 arrombando."
+  fundo: {fileID: 0}
+  desvios: []
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: 
+  consequencias: []
+  proximo: {fileID: 0}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas:
+  - texto: "Usar o c\xF3digo da foto: 3-1-7"
+    destino: {fileID: 11400000, guid: 28d722cf574b5934eb478f9ee17950fc, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: codigo_cadeado
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    avisoMariposa: 
+    consequencias: []
+  - texto: "Arrombar com o p\xE9 de cabra"
+    destino: {fileID: 11400000, guid: 26cbf05fd7e787345af1c72d9f6b2656, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes:
+    - tipo: 1
+      nao: 0
+      flag: 
+      item: {fileID: 11400000, guid: ffa8a6bdbbc94e24e8d6a34edba4d11f, type: 2}
+      personagem: {fileID: 0}
+    avisoMariposa: 
+    consequencias: []
+  - texto: Deixar para depois
+    destino: {fileID: 0}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

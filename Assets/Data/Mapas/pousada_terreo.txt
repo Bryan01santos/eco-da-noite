@@ -1,0 +1,28 @@
+// Mapa de um interior (1 letra = 1 metro). A primeira linha de mapa é o TOPO.
+// Linhas que começam com // são comentários. Depois de editar, rode "Eco da Noite > 1. Montar o jogo".
+//   #  parede            .  piso de madeira      ,  cerâmica (cozinha, banheiro)     ;  cimento
+//   J  parede com janela (o luar entra por ela)    K  parede com quadro
+//   _  porta para fora   D  porta trancada (depósito)                                o  luminária de teto
+// Móveis (a letra marca o canto de baixo/esquerda do móvel):
+//   e estante   L lareira   p poltrona   t tapete   s sofá      f fogão     b bancada com pia
+//   g geladeira m mesa      c cabideiro  P prateleira x caixas  k tanque    r guarda-roupa
+//   n criado-mudo  Z cama do zelador  h banheira  v vaso  i pia de banheiro  S escada
+//   G gerador   Q painel elétrico   B bancada de ferramentas   F quadro de ferramentas
+//   A armário com cadeado   j galões   u passadeira (tapete comprido de corredor)
+#######J#######J#####J####
+#e..L.....#f,b,,,g#P;;P;;#
+#.........#,,,,,,,#;;;;;;#
+#....o....#,,,o,,,#;;o;;;#
+#......p..#,,,,,,,#;;;;;;#
+#.t.......#,,m,,,,#x;;;;k#
+#.s.......#,,,,,,,#;;;;;;#
+#.........#,,,,,,,#x;;;;;#
+##K##..###K###..##K##D####
+#......o.........o.......#
+#..u...........u.........#
+####..#K####..#####..##..#
+#r.......#......#h,,,#...#
+#....o...#..o...#,,o,#...#
+#........#......#,,,,#...#
+#nZ......#c.....#v,i,#S..#
+############_#############

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: 018_casa_gerador
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 0}
+  expressao: 0
+  texto: A casa do gerador cheira a diesel e ferrugem. Caio puxa a corda de partida.
+    Uma vez. Duas.
+  fundo: {fileID: 4033748595504453265, guid: a8a7fa7a584852c488beefaeaea2c6d2, type: 3}
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  proximo: {fileID: 11400000, guid: 7ae91a57cd3161b4c887b66389772461, type: 2}
+  seTiverFlag: respondeu_voz
+  entaoIrPara: {fileID: 11400000, guid: cdd1e953dd859c749b34c2d45d262a22, type: 2}
+  escolhas: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

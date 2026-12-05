@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: bia_30_kit
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 11400000, guid: f27eb5ce1f565d9409252fd500dfc87e, type: 2}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: "Essa tala n\xE3o aguenta a noite. Com o kit d\xE1 pra imobilizar direito...
+    mas \xE9 o \xFAnico que a gente tem."
+  fundo: {fileID: 0}
+  desvios:
+  - nota: Sem o kit
+    condicoes:
+    - tipo: 1
+      nao: 1
+      flag: 
+      item: {fileID: 11400000, guid: 9d948e9282a72d54eb867270c14e8f18, type: 2}
+      personagem: {fileID: 0}
+    destino: {fileID: 0}
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: 
+  consequencias: []
+  proximo: {fileID: 0}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas:
+  - texto: Usar o kit na perna do Seu Valdir
+    destino: {fileID: 11400000, guid: a5893541d7591e141bc3a190f9620aa8, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  - texto: Guardar o kit para quem se ferir depois
+    destino: {fileID: 11400000, guid: a95bce50b3de5834c871dc201cdbf3b0, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

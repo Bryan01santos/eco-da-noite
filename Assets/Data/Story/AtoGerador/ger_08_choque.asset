@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: ger_08_choque
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 0}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: "Assim que o fus\xEDvel encosta no painel, um estalo azul sobe pelo seu
+    bra\xE7o. Voc\xEA cai no ch\xE3o de cimento, com a m\xE3o formigando."
+  fundo: {fileID: 0}
+  desvios: []
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: "Sem a dica do zelador, o painel cobrou o pre\xE7o: {nome} se feriu."
+  evento: 
+  consequencias:
+  - tipo: 3
+    texto: 
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  - tipo: 0
+    texto: levou_choque
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  - tipo: 7
+    texto: som:susto
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  proximo: {fileID: 11400000, guid: 7d818561bc21ba44f88936c819f97bcc, type: 2}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0
