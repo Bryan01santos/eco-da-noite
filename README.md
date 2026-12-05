@@ -196,6 +196,7 @@ O desenvolvimento foi versionado no **Unity Version Control** (Plastic SCM). Pri
 | 6 e 7 | 30/11/2026 | Bateria da lanterna mais longa, interiores em alta definição, guia do projeto |
 | 8 e 9 | 30/11/2026 | Correção da caminhonete, amigos que conversam, decisões do rádio e da confissão do Caio |
 | 10 | 05/12/2026 | Polimento para a entrega: segunda chance, vinheta de perigo, menu de pausa e tela "Como jogar", correções na interface e na tela final |
+| 11 | 05/12/2026 | Ferramentas para a entrega: captura de tela (F11) e exportação do projeto para o GitHub |
 
 A partir da entrega, o repositório no GitHub recebe as próximas versões.
 
