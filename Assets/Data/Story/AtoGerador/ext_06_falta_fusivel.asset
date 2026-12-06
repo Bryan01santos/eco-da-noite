@@ -16,7 +16,7 @@ MonoBehaviour:
   falaQuemJoga: 1
   expressao: 2
   texto: "A vela e a chave de vela. Ainda falta o fus\xEDvel, no dep\xF3sito da pousada."
-  fundo: {fileID: 0}
+  fundo: {fileID: 21300000, guid: b3ac811f0e5b9544e9ec68c74f084074, type: 3}
   desvios: []
   cenaAntes: 
   ativarFlag: 

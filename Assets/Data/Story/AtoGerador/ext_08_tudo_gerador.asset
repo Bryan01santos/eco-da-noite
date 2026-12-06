@@ -16,7 +16,7 @@ MonoBehaviour:
   falaQuemJoga: 1
   expressao: 2
   texto: "Tenho tudo. Agora \xE9 o gerador, na casinha."
-  fundo: {fileID: 0}
+  fundo: {fileID: 21300000, guid: b3ac811f0e5b9544e9ec68c74f084074, type: 3}
   desvios: []
   cenaAntes: 
   ativarFlag: 

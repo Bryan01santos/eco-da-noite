@@ -207,6 +207,7 @@ O desenvolvimento foi versionado no **Unity Version Control** (Plastic SCM). Pri
 | 10 | 05/12/2026 | Polimento para a entrega: segunda chance, vinheta de perigo, menu de pausa e tela "Como jogar", correções na interface e na tela final |
 | 11 | 05/12/2026 | Ferramentas para a entrega: captura de tela (F11) e exportação do projeto para o GitHub |
 | 12 | 05/12/2026 | Capítulo "O que a Luana viu": andar de cima da pousada e quarto da Luana, trilha das araucárias com bifurcações e o abrigo velho, Caio jogável, a criatura que segue entre áreas e novas frases no final |
+| 15 | 06/12/2026 | Arte nova: a cama do Seu Valdir, a ilustração da caminhonete atolada na neve (fundo das falas da caminhonete) e os ícones da vela, da chave de vela e do fusível |
 
 A partir da entrega, o repositório no GitHub recebe as próximas versões.
 

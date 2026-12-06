@@ -16,7 +16,7 @@ MonoBehaviour:
   falaQuemJoga: 1
   expressao: 0
   texto: "Uma vela de igni\xE7\xE3o nova. Deve ser a do gerador."
-  fundo: {fileID: 0}
+  fundo: {fileID: 21300000, guid: b3ac811f0e5b9544e9ec68c74f084074, type: 3}
   desvios: []
   cenaAntes: 
   ativarFlag: 

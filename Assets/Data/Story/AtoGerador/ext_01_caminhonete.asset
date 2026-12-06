@@ -17,7 +17,7 @@ MonoBehaviour:
   expressao: 0
   texto: "A caminhonete do Seu Valdir, coberta de neve at\xE9 as rodas. Na ca\xE7amba,
     uma caixa de pe\xE7as: a vela de igni\xE7\xE3o nova, ainda na embalagem."
-  fundo: {fileID: 0}
+  fundo: {fileID: 21300000, guid: b3ac811f0e5b9544e9ec68c74f084074, type: 3}
   desvios: []
   cenaAntes: 
   ativarFlag: 

@@ -17,7 +17,7 @@ MonoBehaviour:
   expressao: 2
   texto: Tenho tudo. Mas antes de mexer no painel, o Seu Valdir precisa me dizer
     o resto.
-  fundo: {fileID: 0}
+  fundo: {fileID: 21300000, guid: b3ac811f0e5b9544e9ec68c74f084074, type: 3}
   desvios: []
   cenaAntes: 
   ativarFlag: 

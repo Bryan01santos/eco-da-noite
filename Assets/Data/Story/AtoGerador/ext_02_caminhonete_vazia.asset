@@ -16,7 +16,7 @@ MonoBehaviour:
   falaQuemJoga: 0
   expressao: 0
   texto: "A ca\xE7amba est\xE1 vazia agora. S\xF3 neve."
-  fundo: {fileID: 0}
+  fundo: {fileID: 21300000, guid: b3ac811f0e5b9544e9ec68c74f084074, type: 3}
   desvios: []
   cenaAntes: 
   ativarFlag: 
