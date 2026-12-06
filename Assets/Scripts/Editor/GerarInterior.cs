@@ -216,7 +216,7 @@ static class GerarInterior
     {
         char c = Cel(cx, linha);
         if (c == '.' || c == ',' || c == ';') return c;
-        if (c == 'D' || c == '_') return '.';
+        if (c == 'D' || c == 'Y' || c == '_') return '.';
         int[,] vizinhos = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 }, { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } };
         for (int raio = 1; raio <= 3; raio++)
             for (int i = 0; i < vizinhos.GetLength(0); i++)

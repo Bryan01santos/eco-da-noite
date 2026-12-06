@@ -9,6 +9,7 @@ using UnityEngine.Rendering.Universal;
 // Todos ficam na mesma cena Game, longe do exterior (que vai de 0 a 40 metros):
 //   pousada (térreo)    -> começa em x = 200
 //   casa do gerador     -> começa em x = 240
+//   pousada (andar de cima, com o quarto da Luana) -> começa em x = 280 (MontarJogo.Luana.cs)
 // As portas (componente Porta) levam o personagem de um lugar para outro com um fade.
 public static partial class MontarJogo
 {
@@ -57,6 +58,11 @@ public static partial class MontarJogo
         { 'A', new Movel("armario_cadeado", 1.0f, 0.6f) },
         { 'j', new Movel("galoes", 1.0f, 0.6f) },
         { 'u', new Movel("tapete_corredor", 4.0f, 0.9f, true) },
+        // andar de cima (capítulo da Luana)
+        { 'W', new Movel("cama", 1.3f, 2.0f) },
+        { 'w', new Movel("cama_luana", 1.3f, 2.0f) },
+        { 'E', new Movel("escrivaninha", 1.4f, 0.6f) },
+        { 'M', new Movel("mural_fotos", 1.6f, 0.25f) },
     };
 
     // Móveis que NÃO projetam sombra das luzes: a lareira e o criado-mudo têm luz própria em cima
@@ -85,7 +91,9 @@ public static partial class MontarJogo
         "//   g geladeira m mesa      c cabideiro  P prateleira x caixas  k tanque    r guarda-roupa\n" +
         "//   n criado-mudo  Z cama do zelador  h banheira  v vaso  i pia de banheiro  S escada\n" +
         "//   G gerador   Q painel elétrico   B bancada de ferramentas   F quadro de ferramentas\n" +
-        "//   A armário com cadeado   j galões   u passadeira (tapete comprido de corredor)\n";
+        "//   A armário com cadeado   j galões   u passadeira (tapete comprido de corredor)\n" +
+        "//   W cama   w cama da Luana   E escrivaninha   M mural de fotos (na parede)\n" +
+        "//   Y porta trancada do quarto da Luana (só a Lena abre)\n";
 
     static readonly string[] MAPA_POUSADA_PADRAO =
     {
@@ -177,13 +185,23 @@ public static partial class MontarJogo
         PilhasNoChao(pousada.area.transform, OrigemPousada + new Vector2(21.5f, 12.3f));
         PilhasNoChao(casa.area.transform, OrigemCasaGerador + new Vector2(9.5f, 5.3f));
 
-        // Escada: o andar de cima fica para depois
-        GameObject escada = pousada.Primeiro('S');
-        if (escada != null)
+        // Escada: leva ao andar de cima (corredor, quarto de hóspedes, banheiro e o quarto da Luana).
+        // As interações do quarto da Luana são ligadas em MontarJogo.Luana.cs.
+        Interior cima = CriarInterior("pousada_cima", "Pousada (andar de cima)", OrigemPousadaCima, MAPA_POUSADA_CIMA_PADRAO,
+                                      "madeira", 0.3f, 0.05f, luzesEletricas);
+        CIMA = cima;
+        GameObject escada = pousada.Primeiro('S'), escadaDeCima = cima.Primeiro('S');
+        if (escada != null && escadaDeCima != null)
         {
-            var subir = Interacao(escada, "Subir", NoDeTexto("pousada_escada", "Lá em cima está um breu. Melhor resolver a energia primeiro."), 1.1f);
-            subir.GetComponent<CircleCollider2D>().offset = new Vector2(0f, 3.4f); // no patamar, em cima da escada
+            // chega no patamar, logo acima do primeiro degrau
+            Transform chegaEmCima = PontoDeChegada("ChegadaDaEscada", (Vector2)escadaDeCima.transform.position + new Vector2(0f, 4.2f), cima.area.transform);
+            Transform chegaEmBaixo = PontoDeChegada("ChegadaDaEscada", (Vector2)escada.transform.position + new Vector2(0f, 3.55f), pousada.area.transform);
+            EscadaComPorta(escada, "Subir", chegaEmCima);
+            EscadaComPorta(escadaDeCima, "Descer", chegaEmBaixo);
         }
+        else Debug.LogWarning("[Montar o jogo] Falta a escada ('S') no térreo ou no andar de cima: não há como subir.");
+        // pilhas no quarto de hóspedes: quem sobe é recompensado
+        PilhasNoChao(cima.area.transform, OrigemPousadaCima + new Vector2(3.5f, 10.5f));
 
         // Móveis que dá para examinar
         foreach (Interior interior in new[] { pousada, casa })
@@ -195,7 +213,19 @@ public static partial class MontarJogo
                 inter.GetComponent<CircleCollider2D>().offset = new Vector2(0f, 0.1f);
             }
 
-        return new[] { pousada.area, casa.area };
+        return new[] { pousada.area, casa.area, cima.area };
+    }
+
+    // A escada é uma "porta": apertando E no patamar, a tela escurece e o personagem aparece no outro andar
+    static void EscadaComPorta(GameObject escada, string acao, Transform destino)
+    {
+        var area = escada.AddComponent<CircleCollider2D>();
+        area.isTrigger = true;
+        area.radius = 1.1f;
+        area.offset = new Vector2(0f, 3.4f); // no patamar, em cima da escada
+        var porta = escada.AddComponent<Porta>();
+        porta.acao = acao;
+        porta.destino = destino;
     }
 
     static void Ligar(Porta porta, Transform destino, string acao)
@@ -297,6 +327,10 @@ public static partial class MontarJogo
                 else if (c == 'D')
                 {
                     Registrar(interior, c, CriarPortaTrancada(raiz, new Vector2(xm + 0.5f, y)));
+                }
+                else if (c == 'Y')
+                {
+                    Registrar(interior, c, CriarPortaDaLuana(raiz, new Vector2(xm + 0.5f, y)));
                 }
             }
         }
@@ -447,6 +481,20 @@ public static partial class MontarJogo
         trancada.mensagemTrancada = "A porta do depósito está trancada.";
         trancada.bloqueio = bloqueio;
         trancada.fechada = porta;
+        return porta;
+    }
+
+    // Porta do quarto da Luana: trancada, e só a Lena sabe onde fica a chave (em cima do batente)
+    static GameObject CriarPortaDaLuana(Transform raiz, Vector2 baseDaPorta)
+    {
+        GameObject porta = CriarPortaTrancada(raiz, baseDaPorta);
+        porta.name = "PortaDoQuartoDaLuana";
+        var trancada = porta.GetComponent<PortaTrancada>();
+        trancada.exigeFlag = "";
+        trancada.exigePersonagem = Ficha("lena");
+        trancada.flagAoAbrir = "quarto_luana_aberto";
+        trancada.mensagemOutroPersonagem = "O quarto da Luana está trancado. Só a Lena sabe onde ela escondia a chave.";
+        trancada.legendaAoAbrir = "A chave continua em cima do batente, onde a Luana sempre deixava.";
         return porta;
     }
 

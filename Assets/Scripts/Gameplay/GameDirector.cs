@@ -151,6 +151,8 @@ public class GameDirector : MonoBehaviour
             case "eco_cacando": eco.Ativar(true); break;
             case "barulho_gerador": eco.OuvirBarulho(gerador.position); break;
             case "eco_repelido": eco.Repelir(4f); break; // a Lena se soltou (segunda chance)
+            case "filme_luana": FilmeDaLuana(); break;    // o rolo de filme achado no abrigo volta para a câmera do Rafa
+            case "eco_surge": EcoSurge(); break;          // a criatura sai do abrigo velho atrás de quem pegou o pingente
             // barulho onde está quem o jogador controla (ex.: responder à voz no rádio da caminhonete)
             case "barulho_aqui": if (Personagem.Ativo != null) eco.OuvirBarulho(Personagem.Ativo.transform.position); break;
             case "esconder_controles": painelControles.SetActive(false); break;
@@ -158,6 +160,25 @@ public class GameDirector : MonoBehaviour
             case "reunir_grupo": if (TrocaDePersonagem.Instancia != null) TrocaDePersonagem.Instancia.ReunirNaFogueira(); break;
             default: Debug.LogWarning("Evento desconhecido no diálogo: " + evento); break;
         }
+    }
+
+    // A criatura aparece atrás de quem está sendo controlado (saindo do abrigo) e vai atrás do barulho.
+    // Se ela ainda não apareceu na história (escondida), fica só o uivo: o susto sem mudar o ritmo da noite.
+    void EcoSurge()
+    {
+        Personagem quem = Personagem.Ativo;
+        if (eco == null || quem == null) return;
+        Vector2 aqui = quem.transform.position;
+        if (!eco.Visivel)
+        {
+            AudioManager.Instance.SomEm("eco_uivo", aqui + Vector2.up * 6f, 1f, 45f, 0.04f);
+            return;
+        }
+        // vem por trás de quem foge (do lado contrário à mira): a lanterna não pega a criatura de cara
+        Vector2 atras = quem.Controle != null ? -quem.Controle.DirecaoMira : Vector2.up;
+        if (atras.sqrMagnitude < 0.01f) atras = Vector2.up;
+        eco.AparecerEm(aqui + atras.normalized * 4.5f);
+        eco.OuvirBarulho(aqui);
     }
 
     void Energia(bool ligada, float intensidadeLaFora)
@@ -180,7 +201,7 @@ public class GameDirector : MonoBehaviour
         if (area != null && area.dentroDeCasa)
             luzGlobal.intensity = energiaLigada ? area.luzComEnergia : area.luzSemEnergia;
         else
-            luzGlobal.intensity = luzExterior;
+            luzGlobal.intensity = luzExterior * (area != null ? area.fatorLuzLaFora : 1f);
     }
 
     // Que chão está nesta posição? Lá fora: "trilha", "gelo" ou "neve" (pelo mapa).
@@ -214,6 +235,18 @@ public class GameDirector : MonoBehaviour
         luzGlobal.intensity = normal;
         clarao = false;
         AtualizarLuz();
+    }
+
+    // O rolo de filme que a Luana deixou no abrigo: a câmera do Rafa (onde ele estiver) ganha o filme de volta
+    void FilmeDaLuana()
+    {
+        foreach (Personagem p in Personagem.Todos)
+            if (p.CameraFoto != null)
+            {
+                p.CameraFoto.Recarregar();
+                Legenda("O filme da Luana serve na câmera do Rafa: filme cheio de novo.", 3f);
+                return;
+            }
     }
 
     public void Legenda(string texto, float segundos)

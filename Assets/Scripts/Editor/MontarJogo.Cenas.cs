@@ -92,10 +92,24 @@ public static partial class MontarJogo
             Frase("gerador", "gerador_ligado", "O gerador aguentou até o amanhecer. A pousada não ficou mais no escuro."),
             Frase("gerador", "noite_no_escuro", "Sem o gerador, vocês esperaram o sol em volta do fogo."),
 
+            // Capítulo "O que a Luana viu" (quarto da Luana e trilha das araucárias)
+            Frase("verdade", "pegou_pingente", "Lena voltou para casa com o pingente e o diário da Luana. Leu a última página de novo e de novo, até decorar.", Condicao.Flag("guardou_diario"), Condicao.Vivo(lena)),
+            Frase("verdade", "pegou_pingente", "Lena voltou para casa com o pingente da Luana apertado na mão. Era tudo o que tinha sobrado dela.", Condicao.Vivo(lena)),
+            Frase("verdade", "sabe_que_nao_e_luana", "No abrigo velho, a criatura disse que não era a Luana. Pela primeira vez em um ano, Lena acreditou que a irmã não estava presa lá."),
+            Frase("verdade", "saiu_em_silencio", "O pingente da Luana ficou no abrigo velho. Lena sabe exatamente onde."),
+            Frase("verdade", "guardou_diario", "Lena guardou o diário da Luana. Na última página: “Amanhã eu peço desculpa.”", Condicao.Vivo(lena)),
+            Frase("verdade", "deixou_diario", "O diário da Luana ficou aberto na escrivaninha, na última página. Era o lugar dele."),
+
             Frase("caio", "caio_vai_contar", "Na delegacia, o Caio contou o que aconteceu na trilha. Pela primeira vez, a história da Luana fez sentido.", Condicao.Vivo(caio)),
             Frase("caio", "caio_perdoado", "Lena e Caio desceram a serra lado a lado. O segredo da trilha ficou entre os dois.", Condicao.Vivo(caio)),
             Frase("caio", "caio_confrontado", "Lena não olhou para o Caio na descida da serra. Ele também não pediu que olhasse.", Condicao.Vivo(caio)),
             Frase("caio", "caio_confessou", "O Caio levou para a mata o que sabia da Luana. Pelo menos contou à Lena antes.", Condicao.Morto(caio)),
+
+            Frase("abrigo", "caio_no_abrigo", "Na entrada do abrigo velho, um cachecol mostarda continua amarrado na viga. O Caio voltou lá. Desta vez, até o fim.", Condicao.Vivo(caio)),
+            Frase("abrigo", "caio_no_abrigo", "O cachecol do Caio continua amarrado na entrada do abrigo velho.", Condicao.Morto(caio)),
+            Frase("abrigo", "foto_do_abrigo", "No filme da Luana, revelado na cidade: o abrigo velho e marcas de mãos que nenhuma pessoa tem.", Condicao.Vivo(rafa)),
+            Frase("abrigo", "foto_do_abrigo", "O filme da Luana voltou para a mata com o Rafa.", Condicao.Morto(rafa)),
+            Frase("abrigo", "marca_trilha_1", "Tiras de um cachecol mostarda ainda marcam o caminho na trilha das araucárias."),
 
             Frase("valdir", "kit_no_valdir", "Com a tala da Bia, o Seu Valdir desceu a serra andando."),
             Frase("valdir", "deu_sedativo", "O Seu Valdir dormiu a noite inteira. Nunca soube o quanto aquele remédio custou."),
@@ -104,10 +118,13 @@ public static partial class MontarJogo
 
             Frase("ferida", "kit_em_lena", "O curativo da Bia na mão da Lena aguentou até o hospital."),
             Frase("ferida", "kit_em_rafa", "O curativo da Bia no braço do Rafa aguentou até o hospital."),
+            Frase("ferida", "kit_em_caio", "O curativo da Bia no ombro do Caio aguentou até o hospital.", Condicao.Vivo(caio)),
             Frase("ferida", "escapou_do_eco", "A Lena desceu a serra com três cortes no ombro. Nunca contou a ninguém o que a segurou na neve.", Condicao.Ferido(lena), Condicao.Vivo(lena)),
+            Frase("ferida", "ferida_no_abrigo", "A Lena desceu a serra com o braço enfaixado e o pingente da Luana no pescoço.", Condicao.Ferido(lena), Condicao.Vivo(lena)),
             Frase("ferida", null, "A Lena desceu a serra com a mão ainda formigando do choque.", Condicao.Ferido(lena), Condicao.Vivo(lena)),
             Frase("ferida", null, "O Rafa desceu a serra com o braço queimado pelo painel.", Condicao.Ferido(rafa), Condicao.Vivo(rafa)),
             Frase("ferida", null, "A Bia desceu a serra com o braço queimado pelo painel.", Condicao.Ferido(bia), Condicao.Vivo(bia)),
+            Frase("ferida", null, "O Caio desceu a serra mancando, com o cachecol rasgado e marcas de dedos compridos demais no ombro.", Condicao.Ferido(caio), Condicao.Vivo(caio)),
 
             Frase("radio", "chamou_resgate", "Às seis da manhã, o rádio da caminhonete chiou: a Defesa Civil tinha ouvido o chamado e estava subindo a serra.", Condicao.SemFlag("respondeu_radio")),
             Frase("radio", "respondeu_radio", "No rádio da caminhonete, a voz da Luana chamou a noite inteira. Ninguém respondeu de novo."),

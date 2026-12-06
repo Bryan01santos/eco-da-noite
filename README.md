@@ -33,6 +33,8 @@ Morro da Geada, 22h. Pela segunda vez em décadas, neva. Há um ano, na primeira
 
 O jogador controla a Lena (e, quando o grupo se divide, também a Bia e o Rafa) para consertar o gerador da pousada com a ajuda do zelador, **Seu Valdir**, enquanto foge do **Eco**: uma criatura que **não enxerga, mas ouve**, e que recua diante da luz.
 
+No meio da noite, um capítulo opcional, **"O que a Luana viu"**: o quarto trancado da Luana, no andar de cima da pousada, e a **trilha das araucárias**, onde ela desapareceu. O **Caio** passa a ser jogável e guia o grupo até o abrigo velho, marcando o caminho com o próprio cachecol.
+
 | | |
 |---|---|
 | **Gênero** | Terror narrativo / sobrevivência com escolhas |
@@ -54,6 +56,10 @@ O jogador controla a Lena (e, quando o grupo se divide, também a Bia e o Rafa) 
 | *Interiores: o quarto do zelador, no apagão* | *Casa do gerador depois do conserto* |
 | ![Como jogar](docs/screenshots/02_como_jogar.jpg) | ![Final](docs/screenshots/12_final.jpg) |
 | *Tela "Como jogar" (menu inicial e pausa)* | *Tela final: quem sobreviveu e o que as escolhas causaram* |
+| ![Quarto da Luana](docs/screenshots/13_quarto_luana.jpg) | ![Trilha das araucárias](docs/screenshots/14_trilha_cachecol.jpg) |
+| *Capítulo "O que a Luana viu": o quarto trancado, o diário e o mural* | *A trilha das araucárias: o Caio marca o caminho certo com o cachecol* |
+| ![Abrigo velho](docs/screenshots/15_abrigo_velho.jpg) | |
+| *O abrigo velho, no fim da trilha: o pingente da Luana* | |
 
 ## Como clonar, abrir e rodar
 
@@ -92,7 +98,7 @@ Para publicar na web (ex.: itch.io): troque a plataforma para **Web**, faça o b
 | **Mouse** | Mirar a lanterna ou a câmera |
 | **F** | Lanterna (Lena) ou flash da câmera (Rafa) |
 | **E** | Interagir: examinar, pegar itens, abrir portas, falar |
-| **TAB** | Trocar de personagem (depois que o grupo se divide) |
+| **TAB** | Trocar de personagem (depois que o grupo se divide; o Caio entra quando aceita guiar a Lena) |
 | **ESPAÇO**, **ENTER** ou clique | Avançar o diálogo; nas ações rápidas, apertar várias vezes |
 | **ESC** | Pausar (Continuar, Como jogar, Menu principal, Sair) |
 
@@ -102,10 +108,11 @@ Para publicar na web (ex.: itch.io): troque a plataforma para **Web**, faça o b
 - **Luz como defesa.** A lanterna faz o Eco recuar, mas a bateria acaba (pilhas recarregam). O flash da câmera do Rafa cega a criatura por mais tempo, mas o filme é limitado.
 - **Segunda chance.** Na primeira vez que o Eco alcança a Lena, uma ação rápida permite se soltar; ela escapa ferida (anda mais devagar). Na segunda vez, é o fim.
 - **Diálogos e decisões** com escolhas, escolhas com tempo, ações rápidas (QTE) e avisos de "efeito borboleta" quando uma escolha terá consequências.
-- **Três personagens jogáveis** (Lena, Bia e Rafa), cada um com a sua habilidade e o seu inventário. Itens podem ser entregues entre amigos.
+- **Quatro personagens jogáveis** (Lena, Bia, Rafa e, no capítulo opcional, Caio), cada um com a sua habilidade e o seu inventário. Itens podem ser entregues entre amigos.
 - **Conserto do gerador em etapas:** conversar com o Seu Valdir, achar a chave do depósito, o fusível, a vela de ignição na caminhonete e a chave de vela no armário trancado; seguir o procedimento certo (ou levar um choque).
 - **Áreas internas e externas** ligadas por portas: a pousada, a casa do gerador e a mata em volta. O Eco não entra em casa.
 - **Finais compostos:** o título e as frases da tela final dependem do gerador, de quem sobreviveu e das decisões (a voz, o rádio, a confissão do Caio, o remédio do Seu Valdir...).
+- **Capítulo opcional "O que a Luana viu":** só a Lena abre o quarto da Luana (andar de cima da pousada). O diário e o mural revelam o abrigo velho e o caminho na trilha das araucárias. A Lena pode pedir para o **Caio** guiar: ele entra na troca (TAB) e marca as três bifurcações com tiras do cachecol. Quem erra o caminho anda em círculos na neblina e chama a criatura, que segue o grupo de uma área ao ar livre para a outra. No abrigo, cada um vive uma coisa: a Lena encontra o pingente da Luana (e ouve a criatura dizer que não é a irmã), o Rafa fotografa o que ninguém deveria ver, o Caio volta ao lugar onde a deixou. Tudo isso muda as frases do final e abre uma nova opção no ataque final.
 
 ## Estrutura do projeto
 
@@ -116,7 +123,7 @@ eco-da-noite/
 │   ├── Data/             dados do jogo (ScriptableObjects e textos)
 │   │   ├── Characters/   fichas dos personagens
 │   │   ├── Itens/        itens (fusível, vela, chave...)
-│   │   ├── Mapas/        mapas em texto (exterior, pousada, casa do gerador)
+│   │   ├── Mapas/        mapas em texto (exterior, pousada e andar de cima, casa do gerador, trilha)
 │   │   └── Story/        nós de diálogo da história
 │   ├── Fonts/            fontes (IM Fell English, Spectral, Press Start 2P)
 │   ├── Resources/Audio/  sons e músicas
@@ -174,6 +181,7 @@ Atalhos que **só funcionam no Play dentro do Unity** (nunca no jogo exportado):
 
 | Tecla | Efeito |
 |---|---|
+| F3 / F4 | Leva o personagem à porta do quarto da Luana / ao começo da trilha das araucárias |
 | F5 / F6 / F7 | Leva o personagem ao quarto do Seu Valdir / casa do gerador / caminhonete |
 | F8 | Enche a bateria da lanterna (Lena) ou o filme da câmera (Rafa) |
 | F9 | Dá todos os itens do conserto do gerador |
@@ -197,6 +205,7 @@ O desenvolvimento foi versionado no **Unity Version Control** (Plastic SCM). Pri
 | 8 e 9 | 30/11/2026 | Correção da caminhonete, amigos que conversam, decisões do rádio e da confissão do Caio |
 | 10 | 05/12/2026 | Polimento para a entrega: segunda chance, vinheta de perigo, menu de pausa e tela "Como jogar", correções na interface e na tela final |
 | 11 | 05/12/2026 | Ferramentas para a entrega: captura de tela (F11) e exportação do projeto para o GitHub |
+| 12 | 05/12/2026 | Capítulo "O que a Luana viu": andar de cima da pousada e quarto da Luana, trilha das araucárias com bifurcações e o abrigo velho, Caio jogável, a criatura que segue entre áreas e novas frases no final |
 
 A partir da entrega, o repositório no GitHub recebe as próximas versões.
 

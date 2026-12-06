@@ -230,6 +230,16 @@ public static partial class MontarJogo
         var gritar = Construtor.Opcao("Gritar: \"Caio, não é a Luana!\"", f15);
         gritar.condicoes = new List<Condicao> { Condicao.Flag("caio_confessou"), Condicao.SemFlag("caio_confrontado") };
         f11.escolhas.Add(gritar);
+        // Quem ouviu a criatura no abrigo velho também pode gritar (capítulo "O que a Luana viu")
+        var f15b = NoGrupo("fim_15b_ouvi_no_abrigo", lena, "Caio! Não é a Luana! Eu ouvi essa coisa dizer, lá no abrigo!", Expressao.Determinado);
+        f15b.fundo = espreita;
+        f15b.proximo = f16;
+        var gritarAbrigo = Construtor.Opcao("Gritar: \"Caio, não é a Luana! Ela mesma me disse!\"", f15b);
+        gritarAbrigo.condicoes = new List<Condicao> { Condicao.Flag("sabe_que_nao_e_luana"), Condicao.SemFlag("caio_confessou"), Condicao.SemFlag("caio_confrontado") };
+        f11.escolhas.Add(gritarAbrigo);
+        var gritarAbrigo2 = Construtor.Opcao("Gritar: \"Caio, não é a Luana! Ela mesma me disse!\"", f15b);
+        gritarAbrigo2.condicoes = new List<Condicao> { Condicao.Flag("sabe_que_nao_e_luana"), Condicao.Flag("caio_confrontado") };
+        f11.escolhas.Add(gritarAbrigo2);
         f11.escolhas.Add(Construtor.Opcao("Puxar o Caio para perto do fogo", f12));
         f11.escolhas.Add(Construtor.Opcao("Apontar a lanterna para a criatura", c031, exige: "sabe_da_luz"));
         f11.escolhas.Add(Construtor.Opcao("Todo mundo para dentro da pousada!", c032));

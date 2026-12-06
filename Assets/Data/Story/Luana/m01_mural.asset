@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: m01_mural
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 0}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: "No mapa, tr\xEAs bifurca\xE7\xF5es marcadas a caneta: \u201Cesquerda no
+    tronco ca\xEDdo, direita na pedra grande, esquerda na placa quebrada\u201D. No
+    fim, um quadradinho preto: o abrigo velho."
+  fundo: {fileID: 0}
+  desvios: []
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: "Pista: o caminho at\xE9 o abrigo velho. Sem ele, a neblina engana."
+  evento: 
+  consequencias:
+  - tipo: 0
+    texto: viu_mural
+    item: {fileID: 0}
+    personagem: {fileID: 0}
+  proximo: {fileID: 11400000, guid: 01d2d44bcc8e3bb40808204e0bb97fca, type: 2}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas: []
+  tempoLimite: 0
+  seTempoAcabar: {fileID: 0}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

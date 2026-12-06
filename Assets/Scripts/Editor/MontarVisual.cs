@@ -375,19 +375,22 @@ public static partial class MontarJogo
         Balanco(ps, 0.35f, 1.2f);
     }
 
-    static void Neblina(Transform pai, float largura, float altura)
+    static void Neblina(Transform pai, float largura, float altura) => Neblina(pai, largura, altura, Vector2.zero, 1f);
+
+    // origem: canto de baixo/esquerda da área; densidade: 1 = a do exterior (a trilha usa mais)
+    static void Neblina(Transform pai, float largura, float altura, Vector2 origem, float densidade)
     {
-        var ps = NovasParticulas("Neblina", pai, new Vector2(largura / 2f, altura / 2f), 4500);
+        var ps = NovasParticulas("Neblina", pai, origem + new Vector2(largura / 2f, altura / 2f), 4500);
         var main = ps.main;
         main.startLifetime = new ParticleSystem.MinMaxCurve(16f, 24f);
         main.startSize = new ParticleSystem.MinMaxCurve(4f, 8f);
-        main.startColor = new Color(0.80f, 0.86f, 0.96f, 0.12f);
-        main.maxParticles = 260;
+        main.startColor = new Color(0.80f, 0.86f, 0.96f, Mathf.Min(0.2f, 0.12f * densidade));
+        main.maxParticles = Mathf.RoundToInt(260 * densidade);
         var forma = ps.shape;
         forma.shapeType = ParticleSystemShapeType.Box;
         forma.scale = new Vector3(largura, altura, 0.1f);
         var emissao = ps.emission;
-        emissao.rateOverTime = 9f;
+        emissao.rateOverTime = 9f * densidade;
         Velocidade(ps, new Vector2(0.12f, -0.05f), new Vector2(0.30f, 0.05f)); // arrasta devagar com o vento
         Desvanecer(ps, 0.3f, 0.7f);
     }

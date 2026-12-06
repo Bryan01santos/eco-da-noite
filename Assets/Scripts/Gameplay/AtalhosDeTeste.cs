@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 // Atalhos para TESTAR o jogo mais rápido. Só funcionam no Play dentro do Unity,
 // nunca no jogo exportado (Application.isEditor).
+//   F3  leva o personagem controlado até a porta do quarto da Luana (andar de cima da pousada)
+//   F4  leva até a entrada da trilha das araucárias
 //   F5  leva o personagem controlado até o quarto do Seu Valdir (pousada)
 //   F6  leva para dentro da casa do gerador
 //   F7  leva para perto da caminhonete do Seu Valdir (vela de ignição)
@@ -12,8 +14,8 @@ using UnityEngine.InputSystem;
 //   F11/F12 salva uma captura da tela do jogo em <pasta do projeto>/Screenshots (para o README e a documentação)
 public class AtalhosDeTeste : MonoBehaviour
 {
-    [Tooltip("Destinos de F5, F6 e F7")]
-    public Transform[] pontos = new Transform[3];
+    [Tooltip("Destinos de F5, F6, F7, F3 e F4 (nesta ordem)")]
+    public Transform[] pontos = new Transform[5];
     [Tooltip("Itens dados com F9")]
     public ItemData[] itens;
 
@@ -30,6 +32,8 @@ public class AtalhosDeTeste : MonoBehaviour
         if (t.f5Key.wasPressedThisFrame) Ir(0, "quarto do Seu Valdir");
         if (t.f6Key.wasPressedThisFrame) Ir(1, "casa do gerador");
         if (t.f7Key.wasPressedThisFrame) Ir(2, "caminhonete");
+        if (t.f3Key.wasPressedThisFrame) Ir(3, "porta do quarto da Luana");
+        if (t.f4Key.wasPressedThisFrame) Ir(4, "entrada da trilha das araucárias");
         if (t.f8Key.wasPressedThisFrame && p.Lanterna != null)
         {
             p.Lanterna.Recarregar(p.Lanterna.bateriaMaxima);

@@ -10,6 +10,8 @@ using UnityEngine;
 //  - Caça sempre o personagem CONTROLADO (Personagem.Ativo). Se o jogador troca de personagem,
 //    ele vai até o último lugar onde ouviu o anterior (não "pula" para o novo).
 //  - Não entra em casa: quem está dentro de casa fica fora do alcance dele.
+//  - Lá fora, segue quem ele caça de uma área para outra (do exterior para a trilha e de volta),
+//    chegando alguns segundos depois pelo ponto da área mais longe da pessoa.
 [RequireComponent(typeof(Rigidbody2D))]
 public class InimigoEco : MonoBehaviour
 {
@@ -30,6 +32,11 @@ public class InimigoEco : MonoBehaviour
     [Tooltip("1 = normal. Maior = ouve de mais longe")]
     public float audicao = 1f;
 
+    [Header("Áreas ao ar livre (o exterior e a trilha das araucárias)")]
+    [Tooltip("Segundos até o Eco chegar à área ao ar livre onde está quem ele caça. Na cena, as áreas ficam " +
+             "longe umas das outras: ele não atravessa o vazio, aparece por um dos 'pontos do Eco' da área")]
+    public float atrasoTrocarDeArea = 8f;
+
     [Header("Visual")]
     public AnimadorSprite animador;
     public SpriteRenderer spriteRenderer;
@@ -49,6 +56,7 @@ public class InimigoEco : MonoBehaviour
     Vector2 ultimoRastro; // onde o personagem estava da última vez que o Eco o tinha ao alcance
     float timerAtordoado;
     float timerSussurro = 3f;
+    float timerOutraArea;
     bool jaRecuouComLuz;
     bool jaCegouComFlash;
 
@@ -155,6 +163,9 @@ public class InimigoEco : MonoBehaviour
     public void OuvirBarulho(Vector2 posicao)
     {
         if (estado == Estado.Escondido || estado == Estado.Atordoado) return;
+        // o barulho veio de outra área ao ar livre (ex.: o motor do gerador, com o Eco na trilha)
+        Area doBarulho = AreaDe(posicao);
+        if (doBarulho != null && !doBarulho.dentroDeCasa && doBarulho != AreaDe(rb.position)) ChegarNaArea(doBarulho, posicao);
         alvo = posicao;
         if (estado != Estado.Perseguindo) estado = Estado.Investigando;
     }
@@ -186,6 +197,14 @@ public class InimigoEco : MonoBehaviour
         {
             // Ninguém ao alcance (o personagem entrou em casa)
             PerdeuAPresa();
+            AudioManager.Instance.DefinirTensao(false);
+            AudioManager.Instance.Coracao(0f);
+            return;
+        }
+
+        // A presa está em outra área ao ar livre: ele vai até lá (depois de alguns segundos)
+        if (SeguirParaOutraArea(presa))
+        {
             AudioManager.Instance.DefinirTensao(false);
             AudioManager.Instance.Coracao(0f);
             return;
@@ -252,6 +271,52 @@ public class InimigoEco : MonoBehaviour
             GameDirector.Instance.Legenda(sussurros[Random.Range(0, sussurros.Length)], 3f);
             AudioManager.Instance.Som("eco_sussurro", Mathf.Lerp(1f, 0.4f, distancia / 10f), 0.08f);
         }
+    }
+
+    // ---------- Áreas ao ar livre ----------
+
+    static Area AreaDe(Vector2 ponto) => Areas.Instancia != null ? Areas.Instancia.De(ponto) : null;
+
+    // Devolve true enquanto a presa está em outra área ao ar livre (o Eco ainda "está a caminho")
+    bool SeguirParaOutraArea(Personagem presa)
+    {
+        Area daPresa = AreaDe(presa.transform.position);
+        if (daPresa == null || daPresa.dentroDeCasa || daPresa == AreaDe(rb.position))
+        {
+            timerOutraArea = 0f;
+            return false;
+        }
+        timerOutraArea += Time.deltaTime;
+        bool cacando = estado == Estado.Investigando || estado == Estado.Perseguindo;
+        if (timerOutraArea >= (cacando ? atrasoTrocarDeArea * 0.75f : atrasoTrocarDeArea * 1.5f))
+        {
+            timerOutraArea = 0f;
+            ChegarNaArea(daPresa, presa.transform.position);
+        }
+        return true;
+    }
+
+    // Aparece no ponto da área mais longe de "perto" e passa a rondar os pontos dela.
+    // Se estava caçando, vai investigar onde ouviu a presa pela última vez.
+    void ChegarNaArea(Area area, Vector2 perto)
+    {
+        Vector2 destino = (area.limiteMinimo + area.limiteMaximo) / 2f;
+        if (area.pontosDoEco != null && area.pontosDoEco.Length > 0)
+        {
+            float maisLonge = -1f;
+            foreach (Transform t in area.pontosDoEco)
+            {
+                if (t == null) continue;
+                float d = Vector2.Distance(t.position, perto);
+                if (d > maisLonge) { maisLonge = d; destino = t.position; }
+            }
+            pontosPatrulha = area.pontosDoEco;
+            pontoAtual = 0;
+        }
+        rb.position = destino;
+        transform.position = destino;
+        timerAtordoado = 0f;
+        if (estado != Estado.Patrulhando) { estado = Estado.Investigando; alvo = perto; }
     }
 
     // ---------- Cenas da história ----------

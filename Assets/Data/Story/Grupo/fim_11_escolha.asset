@@ -46,6 +46,47 @@ MonoBehaviour:
       personagem: {fileID: 0}
     avisoMariposa: 
     consequencias: []
+  - texto: "Gritar: \"Caio, n\xE3o \xE9 a Luana! Ela mesma me disse!\""
+    destino: {fileID: 11400000, guid: 55ec562e40ffdb942a2728417162c9ca, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: sabe_que_nao_e_luana
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 1
+      flag: caio_confessou
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 1
+      flag: caio_confrontado
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    avisoMariposa: 
+    consequencias: []
+  - texto: "Gritar: \"Caio, n\xE3o \xE9 a Luana! Ela mesma me disse!\""
+    destino: {fileID: 11400000, guid: 55ec562e40ffdb942a2728417162c9ca, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: sabe_que_nao_e_luana
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    - tipo: 0
+      nao: 0
+      flag: caio_confrontado
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    avisoMariposa: 
+    consequencias: []
   - texto: Puxar o Caio para perto do fogo
     destino: {fileID: 11400000, guid: 7eefbda4e6182a7488a7cb1f3f613036, type: 2}
     flagQueAtiva: 

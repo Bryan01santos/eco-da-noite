@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe83abd7c5fa447ae388299d2d5207, type: 3}
+  m_Name: al02_voz
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  falante: {fileID: 0}
+  falaQuemJoga: 0
+  expressao: 0
+  texto: "Atr\xE1s de voc\xEA, na boca do abrigo, a voz dela: \u201CLena? Voc\xEA
+    veio me buscar?\u201D"
+  fundo: {fileID: 21300000, guid: c9b9eef56cbd4af428fb0385b633690b, type: 3}
+  desvios: []
+  cenaAntes: 
+  ativarFlag: 
+  matarPersonagem: {fileID: 0}
+  avisoMariposa: 
+  evento: som:eco_sussurro
+  consequencias: []
+  proximo: {fileID: 0}
+  seTiverFlag: 
+  entaoIrPara: {fileID: 0}
+  escolhas:
+  - texto: Pegar o pingente e correr
+    destino: {fileID: 11400000, guid: d08f9b3ae0ea9a743a659a4f75b83493, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  - texto: "Responder: \u201CLuana, \xE9 voc\xEA?\u201D"
+    destino: {fileID: 11400000, guid: bd7dfab787a631c45b05a36ecf712d22, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  - texto: "Ficar em sil\xEAncio e sair devagar"
+    destino: {fileID: 11400000, guid: 4b2d43340a69e504d93f2d31797b0c70, type: 2}
+    flagQueAtiva: 
+    flagNecessaria: 
+    personagemPrecisaEstarVivo: {fileID: 0}
+    condicoes: []
+    avisoMariposa: 
+    consequencias: []
+  tempoLimite: 6
+  seTempoAcabar: {fileID: 11400000, guid: d08f9b3ae0ea9a743a659a4f75b83493, type: 2}
+  temAcaoRapida: 0
+  toquesNecessarios: 6
+  tempoAcaoRapida: 3
+  seConseguir: {fileID: 0}
+  seFalhar: {fileID: 0}
+  ehFinal: 0

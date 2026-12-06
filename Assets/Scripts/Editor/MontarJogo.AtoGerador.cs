@@ -526,7 +526,7 @@ public static partial class MontarJogo
         if (painel != null) ComEtapas(painel, ATO.painel, 1.2f, new Vector2(0f, 0.1f));
     }
 
-    // Atalhos de teste (F5 a F9, só no Play do editor): pontos de chegada e itens do ato
+    // Atalhos de teste (F3 a F9, só no Play do editor): pontos de chegada e itens do ato
     static void CriarAtalhosDeTeste(GameObject diretor)
     {
         var atalhos = diretor.AddComponent<AtalhosDeTeste>();
@@ -536,6 +536,9 @@ public static partial class MontarJogo
             PontoDeTeste(raiz, "F5_QuartoDoZelador", OrigemPousada + new Vector2(4.5f, 2.2f)),
             PontoDeTeste(raiz, "F6_CasaDoGerador", OrigemCasaGerador + new Vector2(5.5f, 2.6f)),
             PontoDeTeste(raiz, "F7_Caminhonete", new Vector2(17.6f, 25.6f)),
+            // capítulo "O que a Luana viu"
+            LUANA != null ? LUANA.pontoTesteQuarto : null,   // F3: porta do quarto da Luana
+            LUANA != null ? LUANA.pontoTesteTrilha : null,   // F4: entrada da trilha das araucárias
         };
         atalhos.itens = new[] { ATO.chaveDeposito, ATO.fusivel, ATO.vela, ATO.chaveVela, ATO.peDeCabra };
     }

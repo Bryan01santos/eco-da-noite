@@ -27,6 +27,13 @@ public class Area : MonoBehaviour
     public float luzComEnergia = 0.45f;
     [Tooltip("Luz ambiente no apagão")]
     public float luzSemEnergia = 0.12f;
+    [Tooltip("Só lá fora: multiplica a luz da lua (ex.: 0,7 = a mata fechada da trilha é mais escura)")]
+    public float fatorLuzLaFora = 1f;
+
+    [Header("A criatura (só nas áreas ao ar livre)")]
+    [Tooltip("Por onde o Eco ronda quando está nesta área. Também é por um destes pontos que ele chega " +
+             "quando segue alguém que entrou aqui (o mais longe da pessoa)")]
+    public Transform[] pontosDoEco;
 
     public bool Contem(Vector2 ponto)
     {

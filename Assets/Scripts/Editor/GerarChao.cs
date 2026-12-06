@@ -29,7 +29,14 @@ static class GerarChao
     static Vector3[] texNeve, texTrilha, texGelo; // texturas já reduzidas para o tamanho do mapa
     static int ladoTextura;
 
-    public static Sprite Gerar(string[] mapaTexto)
+    public static Sprite Gerar(string[] mapaTexto) => Gerar(mapaTexto, Caminho, ArquivoChave);
+
+    // Outro mapa ao ar livre (ex.: a trilha das araucárias): pinta em outro arquivo, com a mesma regra
+    public static string CaminhoDe(string id) => MontarJogo.PastaArte + "/Gerado/chao_" + id + ".png";
+    public static Sprite GerarArea(string id, string[] mapaTexto) =>
+        Gerar(mapaTexto, CaminhoDe(id), "Library/EcoDaNoite_chao_" + id + ".txt");
+
+    static Sprite Gerar(string[] mapaTexto, string Caminho, string ArquivoChave)
     {
         string chave = Versao + "|" + string.Join("|", mapaTexto) + "|" + Assinatura(TexturaNeve) + "|" + Assinatura(TexturaTrilha) + "|" + Assinatura(TexturaGelo);
         bool igual = File.Exists(Caminho) && File.Exists(ArquivoChave) && File.ReadAllText(ArquivoChave) == chave;
@@ -38,7 +45,7 @@ static class GerarChao
             try
             {
                 EditorUtility.DisplayProgressBar("Eco da Noite", "Pintando o chão do mapa em alta definição...", 0.5f);
-                Pintar(mapaTexto);
+                Pintar(mapaTexto, Caminho);
                 File.WriteAllText(ArquivoChave, chave);
             }
             finally { EditorUtility.ClearProgressBar(); }
@@ -67,7 +74,7 @@ static class GerarChao
 
     // ------------------------------------------------------------------
 
-    static void Pintar(string[] mapaTexto)
+    static void Pintar(string[] mapaTexto, string Caminho)
     {
         mapa = mapaTexto;
         H = mapa.Length; W = mapa[0].Length;

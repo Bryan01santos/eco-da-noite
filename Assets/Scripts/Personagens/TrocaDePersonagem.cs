@@ -20,6 +20,9 @@ public class TrocaDePersonagem : MonoBehaviour
     public Transform fogueira;
     public InimigoEco eco;
     public string flagTrocaLivre = "troca_livre";
+    [Tooltip("Mesma ordem de 'Jogaveis': flag que libera cada um no TAB (vazio = desde a divisão do grupo). " +
+             "Ex.: o Caio só entra na roda com \"caio_guia\" (depois que a Lena pede para ele guiar até o abrigo)")]
+    public string[] flagParaJogar;
 
     void Awake() => Instancia = this;
 
@@ -34,6 +37,9 @@ public class TrocaDePersonagem : MonoBehaviour
     public bool Disponivel(Personagem p)
     {
         if (p == null || !p.gameObject.activeInHierarchy) return false;
+        int i = jogaveis != null ? System.Array.IndexOf(jogaveis, p) : -1;
+        if (i >= 0 && flagParaJogar != null && i < flagParaJogar.Length && !string.IsNullOrEmpty(flagParaJogar[i]) &&
+            (GameManager.Instance == null || !GameManager.Instance.Estado.TemFlag(flagParaJogar[i]))) return false;
         return p.dados == null || GameManager.Instance == null || GameManager.Instance.Estado.EstaVivo(p.dados);
     }
 

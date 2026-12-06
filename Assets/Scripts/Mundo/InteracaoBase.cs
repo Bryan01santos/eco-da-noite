@@ -50,6 +50,8 @@ public abstract class InteracaoBase : MonoBehaviour
     {
         Personagem ativo = Personagem.Ativo;
         if (ativo == null || !dentro.Contains(ativo) || !Disponivel) return false;
+        // a conversa de um amigo fica nele mesmo: quem está sendo controlado não "fala consigo mesmo"
+        if (transform.IsChildOf(ativo.transform)) return false;
         if (DialogueManager.Instance != null && DialogueManager.Instance.Aberto) return false;
         if (GameManager.Instance != null && GameManager.Instance.EmTransicao) return false;
         return Time.timeScale > 0f;

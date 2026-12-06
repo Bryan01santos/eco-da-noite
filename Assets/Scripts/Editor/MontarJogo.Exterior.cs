@@ -117,9 +117,8 @@ public static partial class MontarJogo
             pilha.AddComponent<ItemPilha>();
         }
 
-        // --- O Caio fica na fogueira (não é jogável nesta versão) ---
+        // --- O Caio fica na fogueira (vira jogável no capítulo "O que a Luana viu", quando aceita guiar a Lena) ---
         Transform pessoas = new GameObject("Personagens").transform;
-        GameObject caio = Npc("caio", pessoas, new Vector2(16.2f, 10.3f), "direita");
 
         // --- Interiores: pousada e casa do gerador (com o gerador) ---
         Area[] interiores = CriarInteriores(elenco, historia, luzesEletricas, saidaPousada, portaPousada,
@@ -130,7 +129,13 @@ public static partial class MontarJogo
         GRUPO = CriarNosDoGrupo(historia);
         gatilho.no = GRUPO.finalEntrada;
         ComEtapas(cameraLuana, GRUPO.pistaCamera, 1.2f, new Vector2(0f, 0.4f));
-        ComEtapas(caio, GRUPO.caio, 1.2f, new Vector2(0f, 0.3f)); // desistir do gerador: noite no escuro
+
+        // --- Capítulo "O que a Luana viu": quarto da Luana (andar de cima) e trilha das araucárias ---
+        LUANA = CriarAtoLuana(historia);
+        LigarAndarDeCima();
+        Area trilha = CriarTrilha(objetos);
+        // Falar com o Caio: pedir para ele guiar até o abrigo + conselhos, confissão e desistir do gerador
+        GRUPO.ajuda["caio"] = LUANA.etapasCaio;
 
         // --- Lena, Bia e Rafa (jogáveis; TAB troca depois que o grupo se divide) ---
         Personagem lena = CriarJogavel("lena", pessoas, new Vector2(18f, 8.4f), Vector2.down);
@@ -154,7 +159,19 @@ public static partial class MontarJogo
         Personagem rafa = CriarJogavel("rafa", pessoas, new Vector2(19.8f, 10.3f), Vector2.left);
         DarCamera(rafa); // flash: cega o Eco e revela o que só aparece no clarão
 
-        Personagem[] jogaveis = { lena, bia, rafa };
+        // O Caio: sentado na fogueira; entra na troca (TAB) só depois de aceitar guiar a Lena ("caio_guia")
+        Personagem caio = CriarJogavel("caio", pessoas, new Vector2(16.2f, 10.3f), Vector2.right);
+        // Ele não tem lanterna nem flash: ilumina o chão com a tela do celular (um halo maior e mais frio)
+        Transform celular = caio.transform.Find("LuzPessoal");
+        Light2D luzDoCelular = celular != null ? celular.GetComponent<Light2D>() : null;
+        if (luzDoCelular != null)
+        {
+            luzDoCelular.color = new Color(0.78f, 0.86f, 1f);
+            luzDoCelular.intensity = 0.6f;
+            luzDoCelular.pointLightOuterRadius = 3.4f;
+        }
+
+        Personagem[] jogaveis = { lena, bia, rafa, caio };
 
         // --- O Eco ---
         GameObject ecoObj = FiguraNoMapa("Eco", "eco", pessoas, new Vector2(22f, 26f));
@@ -214,11 +231,13 @@ public static partial class MontarJogo
         {
             new GameDirector.NoDoPersonagem { personagem = Ficha("bia"), no = GRUPO.pego["bia"] },
             new GameDirector.NoDoPersonagem { personagem = Ficha("rafa"), no = GRUPO.pego["rafa"] },
+            new GameDirector.NoDoPersonagem { personagem = Ficha("caio"), no = LUANA.pegoCaio }, // ferido, mas a criatura solta
         };
 
         // Troca de personagem (TAB) e os lugares de cada um em volta da fogueira no final
         var troca = diretor.gameObject.AddComponent<TrocaDePersonagem>();
         troca.jogaveis = jogaveis;
+        troca.flagParaJogar = new[] { "", "", "", "caio_guia" };
         troca.eco = eco;
         troca.fogueira = fogueira.transform;
         Transform lugares = new GameObject("LugaresNaFogueira").transform;
@@ -227,6 +246,7 @@ public static partial class MontarJogo
             PontoDeTeste(lugares, "Lena", new Vector2(18f, 8.4f)),
             PontoDeTeste(lugares, "Bia", new Vector2(18f, 11.6f)),
             PontoDeTeste(lugares, "Rafa", new Vector2(19.8f, 10.3f)),
+            PontoDeTeste(lugares, "Caio", new Vector2(16.2f, 10.3f)),
         };
         diretor.luzGlobal = luzGlobal;
         diretor.luzesEletricas = luzesEletricas.ToArray();
@@ -238,8 +258,9 @@ public static partial class MontarJogo
         exterior.limiteMinimo = Vector2.zero;
         exterior.limiteMaximo = new Vector2(MAPA[0].Length, MAPA.Length);
         exterior.piso = "neve";
+        exterior.pontosDoEco = eco.pontosPatrulha; // quando o Eco volta da trilha, reaparece num destes pontos
         var areas = diretor.gameObject.AddComponent<Areas>();
-        areas.areas = new[] { exterior, interiores[0], interiores[1] };
+        areas.areas = new[] { exterior, interiores[0], interiores[1], interiores[2], trilha };
         Transform neve = cam.transform.Find("NeveCaindo");
         areas.neveCaindo = neve != null ? neve.gameObject : null;
         diretor.mapa = (string[])MAPA.Clone();
