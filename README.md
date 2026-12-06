@@ -5,6 +5,7 @@ Uma nevasca na Serra Catarinense, uma pousada sem luz e uma criatura que imita a
 
 Projeto prático da disciplina de Desenvolvimento de Jogos Digitais (UNAERP).
 Desenvolvido por **Bryan Abner Santos** e **Guilherme Benjamim Sordi**.
+Repositório: https://github.com/Bryan01santos/eco-da-noite
 
 ![Menu principal](docs/screenshots/01_menu.jpg)
 
@@ -73,7 +74,7 @@ No meio da noite, um capítulo opcional, **"O que a Luana viu"**: o quarto tranc
 
 1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/<usuario>/eco-da-noite.git
+   git clone https://github.com/Bryan01santos/eco-da-noite.git
    ```
 2. **Adicione o projeto no Unity Hub:** *Projects → Add → Add project from disk* e escolha a pasta `eco-da-noite`.
 3. **Abra com o Unity 6000.5.7f1.** A primeira abertura demora alguns minutos: o Unity importa a arte e os sons e cria a pasta `Library` (que não vai para o Git).
