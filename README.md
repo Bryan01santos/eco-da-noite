@@ -84,11 +84,18 @@ No meio da noite, um capítulo opcional, **"O que a Luana viu"**: o quarto tranc
 
 ## Como gerar o executável (build)
 
-1. Menu **File → Build Profiles**.
-2. Escolha **Windows** e confira as cenas na lista, nesta ordem: `MainMenu`, `Game`, `Ending` (o montador já deixa assim).
-3. Clique em **Build** e escolha uma pasta vazia (ex.: `Build/`). O jogo é o arquivo `Eco da noite.exe`.
+1. Menu **Eco da Noite → 7. Gerar versão para Windows (zip para o itch.io)**. Ele usa as cenas do *Build Settings*, na ordem `MainMenu`, `Game`, `Ending` (o "1. Montar o jogo" já deixa assim).
+2. O jogo fica em `Builds/EcoDaNoite_Windows/EcoDaNoite.exe`, e o pacote para publicar é o **`EcoDaNoite_Windows.zip`**, na pasta do projeto. Nenhum dos dois vai para o Git.
+3. Para testar o executável sem o Unity: **Eco da Noite → 8. Jogar a versão para Windows**. No executável não existem os atalhos de teste (F3 a F11).
 
-Para publicar na web (ex.: itch.io): troque a plataforma para **Web**, faça o build, compacte a pasta gerada em `.zip` e envie no itch.io como projeto **HTML**.
+### Publicar no itch.io
+
+1. Em [itch.io](https://itch.io), entre na conta e vá em **Upload new project**.
+2. **Kind of project:** *Downloadable*. **Classification:** *Games*.
+3. Em **Uploads**, envie o `EcoDaNoite_Windows.zip` e marque a plataforma **Windows**.
+4. Preencha título, descrição e capa (as capturas de `docs/screenshots` servem), escolha **Visibility: Public** e salve.
+
+Quem baixar só precisa descompactar o zip e abrir o `EcoDaNoite.exe`.
 
 ## Controles
 
@@ -208,6 +215,7 @@ O desenvolvimento foi versionado no **Unity Version Control** (Plastic SCM). Pri
 | 11 | 05/12/2026 | Ferramentas para a entrega: captura de tela (F11) e exportação do projeto para o GitHub |
 | 12 | 05/12/2026 | Capítulo "O que a Luana viu": andar de cima da pousada e quarto da Luana, trilha das araucárias com bifurcações e o abrigo velho, Caio jogável, a criatura que segue entre áreas e novas frases no final |
 | 15 | 06/12/2026 | Arte nova: a cama do Seu Valdir, a ilustração da caminhonete atolada na neve (fundo das falas da caminhonete) e os ícones da vela, da chave de vela e do fusível |
+| 16 | 06/12/2026 | Ninguém atravessa mais os objetos: a ordem de desenho segue a frente da base (pousada, casa do gerador) e os troncos da fogueira, a placa e os marcos da trilha ganharam colisão. Caminhonete nova no mapa (arte de 3/4 em fatias, colisão no contorno da base) e a versão para Windows para o itch.io (menus 7 e 8) |
 
 A partir da entrega, o repositório no GitHub recebe as próximas versões.
 

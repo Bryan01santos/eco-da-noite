@@ -551,26 +551,83 @@ public static partial class MontarJogo
         return ponto;
     }
 
-    // A caminhonete do Seu Valdir, parada no fim da estrada (borda norte do mapa de fora)
+    // A caminhonete do Seu Valdir, parada no fim da estrada (borda norte do mapa de fora).
+    // A arte é de 3/4 e fica na DIAGONAL: a frente embaixo, à esquerda, e a caçamba em cima, à direita.
+    // Com uma imagem só, a ordem de desenho teria uma única "linha da frente" e quem andasse ao lado da caçamba
+    // ficaria por trás dela (parecendo atravessar a lataria). Por isso a imagem é desenhada em fatias verticais
+    // de 0,6 m (Props/caminhonete_fatias/fatia_1, 2, 3...) e cada fatia é ordenada pela frente da base naquele trecho.
+    // A colisão é o contorno da base no chão (um paralelogramo), medido na própria arte.
+    // Imagem de 6 m x 4,1 m (600 x 411 px, 100 px por metro), com o monte de neve em volta.
+    static readonly Vector2 PosicaoDaCaminhonete = new Vector2(14.4f, 25.2f); // longe da araucária da esquerda e da placa da trilha
+    static readonly Vector2[] BaseDaCaminhonete =
+    {
+        new Vector2(-1.30f, 0.43f), // frente, do lado de cá (embaixo do para-choque)
+        new Vector2(2.60f, 2.20f),  // traseira, do lado de cá
+        new Vector2(1.23f, 2.89f),  // traseira, do lado de lá
+        new Vector2(-2.67f, 1.11f), // frente, do lado de lá
+    };
+    const float LarguraDaFatia = 0.6f;
+
     static void CriarCaminhonete(Transform objetos)
     {
-        GameObject caminhonete = Objeto("Caminhonete", "Props/caminhonete", new Vector2(14.6f, 26f), objetos,
-                                        new Vector2(4.3f, 0.9f), new Vector2(0f, 0.45f));
-        SombraNoChao(caminhonete, 4.8f, 0.9f);
+        var caminhonete = new GameObject("Caminhonete");
+        caminhonete.transform.SetParent(objetos, false);
+        caminhonete.transform.position = PosicaoDaCaminhonete;
 
-        // A área do E cobre a caminhonete inteira, com folga: dá para pegar a vela chegando pela estrada
-        // (lado da cabine), pela frente ou pela traseira. Antes era um círculo no meio e quem chegava
-        // pela estrada ficava fora do alcance.
+        var fatias = new List<Sprite>();
+        for (int i = 1; i <= 40; i++)
+        {
+            Sprite fatia = Imagem("Props/caminhonete_fatias/fatia_" + i);
+            if (fatia == null) break;
+            fatias.Add(fatia);
+        }
+        if (fatias.Count == 0) fatias.Add(Imagem("Props/caminhonete")); // sem as fatias: a imagem inteira
+        float largura = fatias.Count == 1 && fatias[0] != null ? fatias[0].bounds.size.x : LarguraDaFatia;
+        float inicio = -fatias.Count * largura / 2f;
+        for (int i = 0; i < fatias.Count; i++)
+        {
+            float centro = inicio + (i + 0.5f) * largura;
+            var obj = new GameObject("Fatia" + (i + 1));
+            obj.transform.SetParent(caminhonete.transform, false);
+            obj.transform.localPosition = new Vector2(centro, 0f);
+            var render = obj.AddComponent<SpriteRenderer>();
+            render.sprite = fatias[i];
+            if (materialSprite != null) render.sharedMaterial = materialSprite;
+            // um pouco antes da frente: quem encosta na lataria (a colisão do pé fica 0,35 m acima dele) aparece na frente
+            render.sortingOrder = Ordem(PosicaoDaCaminhonete.y + FrenteDoContorno(BaseDaCaminhonete, centro) - 0.05f);
+        }
+
+        var colisao = caminhonete.AddComponent<PolygonCollider2D>();
+        colisao.points = BaseDaCaminhonete;
+
+        // Sombra no chão e sombra da lanterna: ao longo da caminhonete, girada como ela
+        Vector2 meio = Vector2.zero;
+        foreach (Vector2 p in BaseDaCaminhonete) meio += p / BaseDaCaminhonete.Length;
+        Vector2 eixo = BaseDaCaminhonete[1] - BaseDaCaminhonete[0];
+        float giro = Mathf.Atan2(eixo.y, eixo.x) * Mathf.Rad2Deg;
+        SpriteRenderer sombra = SombraNoChao(caminhonete, eixo.magnitude + 0.6f, 1.4f);
+        sombra.transform.localPosition = new Vector3(meio.x, meio.y, 0f);
+        sombra.transform.localRotation = Quaternion.Euler(0f, 0f, giro);
+        SombraProjetada(caminhonete, new Vector2(eixo.magnitude, 1.1f), Vector2.zero, false);
+        Transform sombraDaLuz = caminhonete.transform.Find("SombraProjetada");
+        if (sombraDaLuz != null)
+        {
+            sombraDaLuz.localPosition = new Vector3(meio.x, meio.y, 0f);
+            sombraDaLuz.localRotation = Quaternion.Euler(0f, 0f, giro);
+        }
+
+        // A área do E cobre a caminhonete inteira, com folga: dá para pegar a vela chegando pela estrada,
+        // pela frente ou pela traseira
         var area = caminhonete.AddComponent<BoxCollider2D>();
         area.isTrigger = true;
-        area.size = new Vector2(7.4f, 3.6f);
-        area.offset = new Vector2(0f, 0.9f);
+        area.size = new Vector2(7.6f, 4.8f);
+        area.offset = new Vector2(0.3f, 1.6f);
         var inter = caminhonete.AddComponent<InteracaoPorEtapa>();
         inter.acao = "Examinar";
         inter.etapas = ATO.caminhonete;
 
         // Um reflexo pulsando na caçamba (a embalagem da vela): aparece quando o Seu Valdir fala da vela
-        Light2D brilho = NovaLuz("BrilhoDaVela", caminhonete.transform, new Vector2(13.2f, 27.3f), Light2D.LightType.Point,
+        Light2D brilho = NovaLuz("BrilhoDaVela", caminhonete.transform, PosicaoDaCaminhonete + new Vector2(1.6f, 3.3f), Light2D.LightType.Point,
                                  new Color(1f, 0.86f, 0.55f), 1.6f, 2.4f); // mais forte: antes quase não aparecia
         SombraDaLuz(brilho, 0f);
         brilho.pointLightInnerRadius = 0.1f;
@@ -579,5 +636,22 @@ public static partial class MontarJogo
         pista.someComFlag = "pegou_vela";
         pista.intensidadeMaxima = 1.6f;
         pista.velocidade = 1f;
+    }
+
+    // A borda de baixo (a frente) de um contorno no ponto x: o menor y entre as arestas que passam por ali.
+    // Fora do contorno, vale a ponta mais próxima.
+    static float FrenteDoContorno(Vector2[] contorno, float x)
+    {
+        float minX = float.MaxValue, maxX = float.MinValue;
+        foreach (Vector2 p in contorno) { minX = Mathf.Min(minX, p.x); maxX = Mathf.Max(maxX, p.x); }
+        x = Mathf.Clamp(x, minX, maxX);
+        float frente = float.MaxValue;
+        for (int i = 0; i < contorno.Length; i++)
+        {
+            Vector2 a = contorno[i], b = contorno[(i + 1) % contorno.Length];
+            if (Mathf.Approximately(a.x, b.x) || x < Mathf.Min(a.x, b.x) || x > Mathf.Max(a.x, b.x)) continue;
+            frente = Mathf.Min(frente, Mathf.Lerp(a.y, b.y, (x - a.x) / (b.x - a.x)));
+        }
+        return frente == float.MaxValue ? 0f : frente;
     }
 }

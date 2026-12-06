@@ -543,7 +543,9 @@ public static partial class MontarJogo
         Ligar(saida, voltaLaFora, "Voltar para a pousada");
         Porta entrar = PortaDeFora("EntradaDaTrilha", EntradaDaTrilhaLaFora, objetosLaFora);
         Ligar(entrar, chegada, "Entrar na trilha das araucárias");
-        GameObject placaLaFora = Objeto("PlacaDaTrilha", "Props/placa_quebrada", new Vector2(17.6f, 27.15f), objetosLaFora);
+        // com colisão no pé da placa: ninguém passa "através" dela
+        GameObject placaLaFora = Objeto("PlacaDaTrilha", "Props/placa_quebrada", new Vector2(17.6f, 27.15f), objetosLaFora,
+                                        TamanhoBaseDaPlaca, DeslocamentoBaseDaPlaca);
         SombraNoChao(placaLaFora, 0.6f, 0.2f);
         SombraDaLua(placaLaFora, 0.5f);
         LUANA.pontoTesteTrilha = chegada;
@@ -552,10 +554,13 @@ public static partial class MontarJogo
         // As três bifurcações: o marco (tronco, pedra, placa), a tira do cachecol e o caminho errado
         char[] marcos = { '1', '2', '3' }, fitas = { 'x', 'y', 'z' }, becos = { 'a', 'b', 'c' };
         string[] imagens = { "Props/tronco", "Props/rocha", "Props/placa_quebrada" };
+        // a base de cada marco bloqueia a passagem (sobra caminho dos lados: as clareiras têm 3 ou 4 m)
+        Vector2[] bases = { TamanhoBaseDoTronco, TamanhoBaseDaPedra, TamanhoBaseDaPlaca };
+        Vector2[] deslocamentos = { DeslocamentoBaseDoTronco, DeslocamentoBaseDaPedra, DeslocamentoBaseDaPlaca };
         for (int i = 0; i < 3; i++)
         {
             if (!marcas.TryGetValue(marcos[i], out Vector2 pos)) { Debug.LogWarning("[Montar o jogo] Falta a bifurcação " + marcos[i] + " no mapa trilha.txt"); continue; }
-            GameObject marco = Objeto("Bifurcacao" + (i + 1), imagens[i], pos - new Vector2(0f, 0.35f), raiz);
+            GameObject marco = Objeto("Bifurcacao" + (i + 1), imagens[i], pos - new Vector2(0f, 0.35f), raiz, bases[i], deslocamentos[i]);
             if (i == 1) marco.transform.localScale = new Vector3(1.4f, 1.4f, 1f); // a pedra grande
             SombraNoChao(marco, i == 0 ? 1.8f : i == 1 ? 1.6f : 0.6f, 0.4f);
             SombraDaLua(marco, 0.45f);

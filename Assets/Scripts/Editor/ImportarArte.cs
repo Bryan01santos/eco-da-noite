@@ -28,6 +28,9 @@ class ImportarArte : AssetPostprocessor
         var cfg = new TextureImporterSettings();
         imp.ReadTextureSettings(cfg);
         cfg.spriteAlignment = (int)pivo;
+        // Imagens cortadas em fatias (ex.: Props/caminhonete_fatias): a malha é o retângulo inteiro,
+        // senão o Unity recorta cada fatia pelo contorno e podem aparecer frestas entre uma e outra
+        if (assetPath.Contains("_fatias/")) cfg.spriteMeshType = SpriteMeshType.FullRect;
         imp.SetTextureSettings(cfg);
     }
 }

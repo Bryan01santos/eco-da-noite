@@ -17,6 +17,9 @@
 # Pacote gerado pelo menu "Eco da Noite > 5. Exportar projeto"
 /EcoDaNoite_projeto.zip
 
+# Versão para Windows (menu "Eco da Noite > 7. Gerar versão para Windows"): vai para o itch.io, não para o Git
+/EcoDaNoite_Windows.zip
+
 # Arquivos de IDE gerados pelo Unity
 .vs/
 .vscode/

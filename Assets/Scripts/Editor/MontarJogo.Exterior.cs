@@ -43,7 +43,7 @@ public static partial class MontarJogo
         SombraDaLua(pousada, 0.42f);
         SombraProjetada(pousada, new Vector2(5.8f, 2.4f), new Vector2(0f, 1.9f), false);
         GameObject janelas = Objeto("JanelasAcesas", "Props/pousada_janelas", new Vector2(12f, 13f), pousada.transform);
-        janelas.GetComponent<SpriteRenderer>().sortingOrder += 1;
+        janelas.GetComponent<SpriteRenderer>().sortingOrder = pousada.GetComponent<SpriteRenderer>().sortingOrder + 1; // logo por cima da pousada
         // fica dentro da pousada: sem sombra projetada (senão a própria pousada bloquearia a luz)
         Light2D luzJanelas = NovaLuz("LuzJanelas", janelas.transform, new Vector2(12f, 16.9f), Light2D.LightType.Point, new Color(1f, 0.8f, 0.5f), 1.1f, 5.5f);
         SombraDaLuz(luzJanelas, 0f);
@@ -88,7 +88,8 @@ public static partial class MontarJogo
         SomDoLugar(fogueira, "amb_fogueira", 0.8f, 9f, null);
         foreach (float x in new[] { 16.2f, 19.8f })
         {
-            GameObject tronco = Objeto("Tronco", "Props/tronco", new Vector2(x, 9.1f), objetos);
+            // com colisão na base do tronco: ninguém atravessa o banco
+            GameObject tronco = Objeto("Tronco", "Props/tronco", new Vector2(x, 9.1f), objetos, TamanhoBaseDoTronco, DeslocamentoBaseDoTronco);
             tronco.GetComponent<SpriteRenderer>().flipX = x > posFogueira.x; // os dois bancos espelhados em volta do fogo
             SombraNoChao(tronco, 1.9f, 0.45f);
             SombraDaLua(tronco, 0.45f);
@@ -402,7 +403,14 @@ public static partial class MontarJogo
         var render = obj.AddComponent<SpriteRenderer>();
         render.sprite = Imagem(sprite);
         if (materialSprite != null) render.sharedMaterial = materialSprite;
-        render.sortingOrder = Mathf.RoundToInt(-posicao.y * 10f); // mais embaixo = mais na frente
+        // Ordem de desenho: mais embaixo = mais na frente. Quem tem colisão é ordenado pela FRENTE da base
+        // (a borda de baixo da colisão), não pelo pé da imagem. Ex.: a escada da pousada desce 0,7 m na frente
+        // da parede; ordenando pelo pé da escada, quem encostava na parede ficava "atrás" da casa e parecia
+        // atravessar o alicerce. Assim: encostou na frente da base, aparece na frente; passou para trás, some atrás.
+        float frenteDaBase = 0f;
+        if (tamanhoColisor.HasValue)
+            frenteDaBase = Mathf.Max(0f, deslocamentoColisor.y - tamanhoColisor.Value.y / 2f);
+        render.sortingOrder = Ordem(posicao.y + frenteDaBase);
         if (tamanhoColisor.HasValue)
         {
             var caixa = obj.AddComponent<BoxCollider2D>();
@@ -411,6 +419,16 @@ public static partial class MontarJogo
         }
         return obj;
     }
+
+    // A mesma conta que os personagens fazem a cada quadro (AnimadorSprite): y em metros -> ordem de desenho
+    static int Ordem(float y) => Mathf.RoundToInt(-y * 10f);
+
+    // Bases (a parte que bloqueia quem anda) dos objetos que antes não tinham colisão, medidas na própria arte:
+    //   tronco caído (Props/tronco, 1,9 m): o corpo do tronco encostado no chão
+    //   placa quebrada (Props/placa_quebrada): o pé da placa
+    static readonly Vector2 TamanhoBaseDoTronco = new Vector2(1.6f, 0.5f), DeslocamentoBaseDoTronco = new Vector2(0f, 0.35f);
+    static readonly Vector2 TamanhoBaseDaPlaca = new Vector2(0.4f, 0.2f), DeslocamentoBaseDaPlaca = new Vector2(0f, 0.1f);
+    static readonly Vector2 TamanhoBaseDaPedra = new Vector2(1f, 0.5f), DeslocamentoBaseDaPedra = new Vector2(0f, 0.3f);
 
     // Média das casas '~' do MAPA = meio do lago congelado
     static Vector2 CentroDoLago()
