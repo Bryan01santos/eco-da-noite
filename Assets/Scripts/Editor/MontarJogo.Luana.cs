@@ -227,11 +227,26 @@ public static partial class MontarJogo
         {
             Etapa("Tratar o ferimento do Caio com o kit", tc0, Condicao.Ativo(bia), Condicao.Item(ATO.kit), Condicao.Ferido(caio)),
         };
-        // Só depois que o grupo se divide (TAB liberado) e antes do gerador ligar (o final começa na fogueira)
+        // Pedir para guiar: só depois que o grupo se divide (TAB liberado) e antes do gerador ligar (o final começa na fogueira)
+        var pedirGuia = new List<InteracaoPorEtapa.Etapa>();
         foreach (string pista in new[] { "viu_mural", "leu_diario", "entrou_trilha" })
-            a.etapasCaio.Add(Etapa("Pedir para o Caio guiar até o abrigo", cg0, Condicao.Ativo(lena), Condicao.SemFlag("caio_guia"),
-                                   Condicao.Flag(pista), Condicao.Flag("troca_livre"), Condicao.SemFlag("gerador_ligado")));
-        a.etapasCaio.AddRange(GRUPO.caio); // conselhos, confissão, desistir do gerador
+            pedirGuia.Add(Etapa("Pedir para o Caio guiar até o abrigo", cg0, Condicao.Ativo(lena), Condicao.SemFlag("caio_guia"),
+                                Condicao.Flag(pista), Condicao.Flag("troca_livre"), Condicao.SemFlag("gerador_ligado")));
+        // As etapas do Caio no ato do gerador (Grupo.cs): a confissão vem antes do pedido (é a cena mais importante dele);
+        // o pedido vem antes da conversa de depois da confissão (que vale para sempre e esconderia o pedido).
+        int depoisDaConfissao = GRUPO.caio.FindIndex(e => e.no != null && e.no.name == "cfs_40_depois");
+        if (depoisDaConfissao < 0) depoisDaConfissao = 0;
+        a.etapasCaio.AddRange(GRUPO.caio.GetRange(0, depoisDaConfissao));
+        a.etapasCaio.AddRange(pedirGuia);
+        a.etapasCaio.AddRange(GRUPO.caio.GetRange(depoisDaConfissao, GRUPO.caio.Count - depoisDaConfissao));
+        // Depois de aceitar guiar, ele não diz mais "eu não saio daqui (da fogueira)": mesma escolha, outra fala
+        DialogueNode depoisDaConversa = depoisDaConfissao < GRUPO.caio.Count ? GRUPO.caio[depoisDaConfissao].no : null;
+        if (depoisDaConversa != null)
+        {
+            var cg10 = NoLuana("cg10_depois_guia", caio, "Eu conheço essa serra de olhos fechados, {nome}. Fala o que você precisa.", Expressao.Determinado);
+            cg10.escolhas = new List<Choice>(depoisDaConversa.escolhas);
+            Desviar(depoisDaConversa, "Ele está guiando a Lena", cg10, Condicao.Flag("caio_guia"));
+        }
 
         // A criatura alcança o Caio: ela não quer ele (ele fica ferido; não morre na trilha)
         var pc0 = NoLuana("pc00_pego_caio", null, "A mão longa agarra o Caio pelo cachecol, ergue, chega perto do rosto dele... e solta na neve.");

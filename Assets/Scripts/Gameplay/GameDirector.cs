@@ -106,7 +106,11 @@ public class GameDirector : MonoBehaviour
             barraBateria.color = carga < lanterna.avisoBateriaFraca ? new Color(0.88f, 0.33f, 0.37f) : new Color(0.89f, 0.64f, 0.29f);
         }
 
-        if (tempoLegenda > 0f)
+        // A legenda (sussurros, avisos curtos) fica na mesma faixa da caixa de diálogo: com um diálogo aberto ela
+        // espera escondida e aparece quando ele fecha (ex.: "O filme da Luana serve na câmera do Rafa")
+        bool dialogoAberto = DialogueManager.Instance != null && DialogueManager.Instance.Aberto;
+        textoLegenda.enabled = !dialogoAberto;
+        if (tempoLegenda > 0f && !dialogoAberto)
         {
             tempoLegenda -= Time.unscaledDeltaTime;
             if (tempoLegenda <= 0f) textoLegenda.text = "";

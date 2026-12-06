@@ -43,11 +43,12 @@ public class InimigoEco : MonoBehaviour
     public SpriteRenderer sombra; // sombra oval no chão (some junto com o Eco)
 
     [Header("Sussurros (com a voz da Luana)")]
+    [Tooltip("{nome} vira o nome de quem está sendo caçado (a voz chama a Lena, o Caio, a Bia ou o Rafa)")]
     public string[] sussurros =
     {
-        "“Lena... volta pra cá...”",
+        "“{nome}... volta pra cá...”",
         "“Por que você me deixou sozinha?”",
-        "“Tá tão frio aqui, Lena...”",
+        "“Tá tão frio aqui, {nome}...”",
     };
 
     Rigidbody2D rb;
@@ -268,7 +269,7 @@ public class InimigoEco : MonoBehaviour
         if (timerSussurro <= 0f && distancia < 10f && sussurros.Length > 0)
         {
             timerSussurro = Random.Range(6f, 10f);
-            GameDirector.Instance.Legenda(sussurros[Random.Range(0, sussurros.Length)], 3f);
+            GameDirector.Instance.Legenda(DialogueManager.Preencher(sussurros[Random.Range(0, sussurros.Length)]), 3f);
             AudioManager.Instance.Som("eco_sussurro", Mathf.Lerp(1f, 0.4f, distancia / 10f), 0.08f);
         }
     }

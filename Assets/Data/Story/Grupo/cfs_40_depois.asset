@@ -31,6 +31,14 @@ MonoBehaviour:
       item: {fileID: 0}
       personagem: {fileID: 0}
     destino: {fileID: 11400000, guid: 93ec6d142493ca44b921c193ae74b7fc, type: 2}
+  - nota: "Ele est\xE1 guiando a Lena"
+    condicoes:
+    - tipo: 0
+      nao: 0
+      flag: caio_guia
+      item: {fileID: 0}
+      personagem: {fileID: 0}
+    destino: {fileID: 11400000, guid: 7bcb4f602bda95d4b8667303a1601611, type: 2}
   cenaAntes: 
   ativarFlag: 
   matarPersonagem: {fileID: 0}

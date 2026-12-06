@@ -93,6 +93,7 @@ public static partial class MontarJogo
             Frase("gerador", "noite_no_escuro", "Sem o gerador, vocês esperaram o sol em volta do fogo."),
 
             // Capítulo "O que a Luana viu" (quarto da Luana e trilha das araucárias)
+            Frase("verdade", "pegou_pingente", "Lena voltou para casa com o pingente da Luana e uma certeza: a criatura do abrigo nunca foi a irmã dela.", Condicao.Flag("sabe_que_nao_e_luana"), Condicao.Vivo(lena)),
             Frase("verdade", "pegou_pingente", "Lena voltou para casa com o pingente e o diário da Luana. Leu a última página de novo e de novo, até decorar.", Condicao.Flag("guardou_diario"), Condicao.Vivo(lena)),
             Frase("verdade", "pegou_pingente", "Lena voltou para casa com o pingente da Luana apertado na mão. Era tudo o que tinha sobrado dela.", Condicao.Vivo(lena)),
             Frase("verdade", "sabe_que_nao_e_luana", "No abrigo velho, a criatura disse que não era a Luana. Pela primeira vez em um ano, Lena acreditou que a irmã não estava presa lá."),
@@ -118,7 +119,8 @@ public static partial class MontarJogo
 
             Frase("ferida", "kit_em_lena", "O curativo da Bia na mão da Lena aguentou até o hospital."),
             Frase("ferida", "kit_em_rafa", "O curativo da Bia no braço do Rafa aguentou até o hospital."),
-            Frase("ferida", "kit_em_caio", "O curativo da Bia no ombro do Caio aguentou até o hospital.", Condicao.Vivo(caio)),
+            Frase("ferida", "kit_em_caio", "O curativo da Bia no ombro do Caio aguentou até o hospital.", Condicao.Vivo(caio),
+                  new Condicao { tipo = TipoCondicao.PersonagemFerido, personagem = caio, nao = true }), // ferido de novo: vale a frase do Caio mancando
             Frase("ferida", "escapou_do_eco", "A Lena desceu a serra com três cortes no ombro. Nunca contou a ninguém o que a segurou na neve.", Condicao.Ferido(lena), Condicao.Vivo(lena)),
             Frase("ferida", "ferida_no_abrigo", "A Lena desceu a serra com o braço enfaixado e o pingente da Luana no pescoço.", Condicao.Ferido(lena), Condicao.Vivo(lena)),
             Frase("ferida", null, "A Lena desceu a serra com a mão ainda formigando do choque.", Condicao.Ferido(lena), Condicao.Vivo(lena)),
