@@ -6,6 +6,7 @@ Uma nevasca na Serra Catarinense, uma pousada sem luz e uma criatura que imita a
 Projeto prático da disciplina de Desenvolvimento de Jogos Digitais (UNAERP).
 Desenvolvido por **Bryan Abner Santos** e **Guilherme Benjamim Sordi**.
 Repositório: https://github.com/Bryan01santos/eco-da-noite
+**Jogar (Windows):** https://bryan01santos.itch.io/eco-da-noite
 
 ![Menu principal](docs/screenshots/01_menu.jpg)
 
@@ -96,6 +97,8 @@ No meio da noite, um capítulo opcional, **"O que a Luana viu"**: o quarto tranc
 4. Preencha título, descrição e capa (as capturas de `docs/screenshots` servem), escolha **Visibility: Public** e salve.
 
 Quem baixar só precisa descompactar o zip e abrir o `EcoDaNoite.exe`.
+
+Página publicada: **https://bryan01santos.itch.io/eco-da-noite** (gratuita, sem pagamento).
 
 ## Controles
 
