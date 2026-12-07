@@ -285,8 +285,18 @@ public static partial class MontarJogo
                 Consequencia.NovoObjetivo("Sem a peça, não há conserto: fale com o Caio na fogueira"));
             perda.avisoMariposa = "Uma peça do gerador se perdeu na mata.";
         }
-        pBia2.proximo = perdaFusivel;
-        pRafa2.proximo = perdaFusivel;
+        // ===== A mochila de quem foi levado fica na neve =====
+        // O GameDirector (cena eco_leva) deixa a mochila no lugar em que o amigo foi pego, com tudo o que ele
+        // carregava, e ativa a flag mochila_<id>. Então nenhuma peça some de vez: dá para voltar e buscar.
+        // Sem mochila (ele não carregava nada), segue para a verificação de peças perdidas, como antes.
+        var mochilaBia = NoGrupo("mochila_bia", null, "Na neve, onde a criatura pegou a Bia, ficou a mochila dela. O que ela carregava ainda está lá dentro, e a criatura não deve estar longe.");
+        var mochilaRafa = NoGrupo("mochila_rafa", null, "Na neve, onde a criatura pegou o Rafa, ficou a mochila dele. O que ele carregava ainda está lá dentro, e a criatura não deve estar longe.");
+        Desviar(mochilaBia, "A Bia não carregava nada", perdaFusivel, Condicao.SemFlag("mochila_bia"));
+        Desviar(mochilaRafa, "O Rafa não carregava nada", perdaFusivel, Condicao.SemFlag("mochila_rafa"));
+        mochilaBia.avisoMariposa = "A mochila da Bia ficou na neve. Vá buscar com cuidado.";
+        mochilaRafa.avisoMariposa = "A mochila do Rafa ficou na neve. Vá buscar com cuidado.";
+        pBia2.proximo = mochilaBia;
+        pRafa2.proximo = mochilaRafa;
 
         // ===== Desistir do gerador: esperar o amanhecer no escuro (falar com o Caio) =====
         var caioPergunta = NoGrupo("caio_00_gerador", caio, "E o gerador? Sem luz, essa noite não acaba.", Expressao.Medo);

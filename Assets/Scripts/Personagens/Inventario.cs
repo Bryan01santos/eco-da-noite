@@ -60,6 +60,22 @@ public class Inventario : MonoBehaviour
         }
     }
 
+    // Tira do inventário tudo o que não é pessoal e devolve numa lista.
+    // Usado quando a criatura leva o dono: o que ele carregava vai para a mochila que cai na neve (MochilaCaida).
+    public List<ItemData> TirarItensNaoPessoais()
+    {
+        var tirados = new List<ItemData>();
+        for (int i = 0; i < itens.Count; )
+        {
+            ItemData item = itens[i];
+            if (item == null || item.pessoal) { i++; continue; }
+            itens.RemoveAt(i);
+            tirados.Add(item);
+        }
+        if (tirados.Count > 0) AoMudar?.Invoke(this);
+        return tirados;
+    }
+
     // Passa tudo o que não é pessoal para "outro". Devolve os nomes entregues ("Fusível, Vela de ignição").
     public string EntregarTudoPara(Inventario outro)
     {

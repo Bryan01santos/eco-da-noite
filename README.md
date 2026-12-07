@@ -115,6 +115,7 @@ Quem baixar só precisa descompactar o zip e abrir o `EcoDaNoite.exe`.
 - **A criatura ouve, mas não enxerga.** Andar faz pouco barulho; correr faz muito. Perto demais, ela persegue. Bordas vermelhas na tela avisam que ela está perto.
 - **Luz como defesa.** A lanterna faz o Eco recuar, mas a bateria acaba (pilhas recarregam). O flash da câmera do Rafa cega a criatura por mais tempo, mas o filme é limitado.
 - **Segunda chance.** Na primeira vez que o Eco alcança a Lena, uma ação rápida permite se soltar; ela escapa ferida (anda mais devagar). Na segunda vez, é o fim.
+- **A mochila fica na neve.** Quando a criatura leva a Bia ou o Rafa, a mochila dele cai no lugar em que ele foi pego, com um brilho fraco, e guarda tudo o que ele carregava (menos os itens pessoais). Dá para voltar e buscar as peças do gerador, mas a criatura costuma rondar por ali.
 - **Diálogos e decisões** com escolhas, escolhas com tempo, ações rápidas (QTE) e avisos de "efeito borboleta" quando uma escolha terá consequências.
 - **Quatro personagens jogáveis** (Lena, Bia, Rafa e, no capítulo opcional, Caio), cada um com a sua habilidade e o seu inventário. Itens podem ser entregues entre amigos.
 - **Conserto do gerador em etapas:** conversar com o Seu Valdir, achar a chave do depósito, o fusível, a vela de ignição na caminhonete e a chave de vela no armário trancado; seguir o procedimento certo (ou levar um choque).
@@ -216,6 +217,7 @@ O desenvolvimento foi versionado no **Unity Version Control** (Plastic SCM). Pri
 | 12 | 05/12/2026 | Capítulo "O que a Luana viu": andar de cima da pousada e quarto da Luana, trilha das araucárias com bifurcações e o abrigo velho, Caio jogável, a criatura que segue entre áreas e novas frases no final |
 | 15 | 06/12/2026 | Arte nova: a cama do Seu Valdir, a ilustração da caminhonete atolada na neve (fundo das falas da caminhonete) e os ícones da vela, da chave de vela e do fusível |
 | 16 | 06/12/2026 | Ninguém atravessa mais os objetos: a ordem de desenho segue a frente da base (pousada, casa do gerador) e os troncos da fogueira, a placa e os marcos da trilha ganharam colisão. Caminhonete nova no mapa (arte de 3/4 em fatias, colisão no contorno da base) e a versão para Windows para o itch.io (menus 7 e 8) |
+| 18 | 07/12/2026 | A mochila de quem a criatura leva (Bia ou Rafa) cai na neve com tudo o que ele carregava: dá para voltar e buscar as peças do gerador. Versão para Windows gerada de novo |
 
 A partir da entrega, o repositório no GitHub recebe as próximas versões.
 

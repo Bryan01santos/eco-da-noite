@@ -24,7 +24,7 @@ MonoBehaviour:
   avisoMariposa: 
   evento: 
   consequencias: []
-  proximo: {fileID: 11400000, guid: 412df8e97b53bb04dbbd8d29c97b2d42, type: 2}
+  proximo: {fileID: 11400000, guid: 10f2ea91a40c3864e9a32eb091b31f30, type: 2}
   seTiverFlag: 
   entaoIrPara: {fileID: 0}
   escolhas: []

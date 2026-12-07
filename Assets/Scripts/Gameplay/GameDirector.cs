@@ -38,6 +38,10 @@ public class GameDirector : MonoBehaviour
         public DialogueNode no;
     }
 
+    [Tooltip("Modelo (desativado) da mochila que cai na neve quando a criatura leva um amigo. " +
+             "O montador cria; o diretor faz uma cópia no lugar onde o amigo foi pego (ver MochilaCaida).")]
+    public GameObject modeloMochila;
+
     [Header("Luzes")]
     public Light2D luzGlobal;
     public float luzNoite = 0.45f;
@@ -322,13 +326,16 @@ public class GameDirector : MonoBehaviour
     }
 
     // O Eco alcançou um amigo jogável (a Bia, o Rafa): agarra e arrasta para a mata, e os dois somem.
-    // O amigo some com o que estava carregando. A criatura volta a rondar alguns segundos depois.
+    // A mochila do amigo cai na neve, no lugar em que ele foi pego, com o que ele carregava (menos os itens
+    // pessoais): dá para voltar e buscar as peças, correndo o risco de encontrar a criatura por perto.
+    // A criatura volta a rondar alguns segundos depois.
     IEnumerator EcoLeva(string id)
     {
         Personagem vitima = null;
         foreach (Personagem p in Personagem.Todos) if (p.Id == id) vitima = p;
         if (vitima == null || eco == null) { Debug.LogWarning("Cena eco_leva: personagem não encontrado: " + id); yield break; }
 
+        DeixarMochila(vitima, vitima.transform.position);
         eco.ComecarCena(eco.transform.position);
         var corpo = vitima.GetComponent<Rigidbody2D>();
         if (corpo != null) { corpo.linearVelocity = Vector2.zero; corpo.bodyType = RigidbodyType2D.Kinematic; }
@@ -356,6 +363,20 @@ public class GameDirector : MonoBehaviour
         AudioManager.Instance.DefinirTensao(false);
         StartCoroutine(EcoVoltaDepois(10f));
         yield return new WaitForSeconds(0.5f);
+    }
+
+    // Cria a mochila no chão (cópia do modelo) e passa para ela tudo o que o amigo carregava e pode ser entregue.
+    // Ativa a flag "mochila_<id>" (ex.: mochila_rafa): a história usa para contar que a mochila ficou na neve.
+    // Se ele não carregava nada (ou só itens pessoais, como o kit da Bia), nenhuma mochila aparece.
+    void DeixarMochila(Personagem vitima, Vector3 onde)
+    {
+        if (modeloMochila == null || vitima.Inventario == null || !vitima.Inventario.TemAlgoParaEntregar) return;
+
+        GameObject obj = Instantiate(modeloMochila, onde, Quaternion.identity, modeloMochila.transform.parent);
+        obj.name = "Mochila_" + vitima.Id;
+        obj.GetComponent<MochilaCaida>().Encher(vitima);
+        obj.SetActive(true);
+        if (GameManager.Instance != null) GameManager.Instance.Estado.AtivarFlag("mochila_" + vitima.Id);
     }
 
     IEnumerator EcoVoltaDepois(float segundos)

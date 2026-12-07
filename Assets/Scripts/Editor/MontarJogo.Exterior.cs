@@ -234,6 +234,8 @@ public static partial class MontarJogo
             new GameDirector.NoDoPersonagem { personagem = Ficha("rafa"), no = GRUPO.pego["rafa"] },
             new GameDirector.NoDoPersonagem { personagem = Ficha("caio"), no = LUANA.pegoCaio }, // ferido, mas a criatura solta
         };
+        // A mochila que cai na neve quando a criatura leva a Bia ou o Rafa (o diretor copia este modelo)
+        diretor.modeloMochila = CriarModeloDaMochila();
 
         // Troca de personagem (TAB) e os lugares de cada um em volta da fogueira no final
         var troca = diretor.gameObject.AddComponent<TrocaDePersonagem>();
@@ -422,6 +424,30 @@ public static partial class MontarJogo
 
     // A mesma conta que os personagens fazem a cada quadro (AnimadorSprite): y em metros -> ordem de desenho
     static int Ordem(float y) => Mathf.RoundToInt(-y * 10f);
+
+    // Modelo da mochila caída (Props/mochila, 0,6 m): fica DESATIVADO na raiz da cena e o GameDirector
+    // faz uma cópia no lugar em que a criatura pegou a Bia ou o Rafa (ver MochilaCaida).
+    // Não bloqueia a passagem; a área do E é um círculo de 1,1 m e um brilho fraco pulsa em cima dela.
+    static GameObject CriarModeloDaMochila()
+    {
+        GameObject obj = Objeto("ModeloMochila", "Props/mochila", Vector2.zero, null);
+        var area = obj.AddComponent<CircleCollider2D>();
+        area.isTrigger = true;
+        area.radius = 1.1f;
+        area.offset = new Vector2(0f, 0.2f);
+        obj.AddComponent<MochilaCaida>().acao = "Pegar a mochila";
+
+        Light2D brilho = NovaLuz("Brilho", obj.transform, new Vector2(0f, 0.3f), Light2D.LightType.Point,
+                                 new Color(1f, 0.86f, 0.55f), 1.3f, 1.8f);
+        SombraDaLuz(brilho, 0f);
+        brilho.pointLightInnerRadius = 0.1f;
+        var pulso = brilho.gameObject.AddComponent<BrilhoDePista>(); // sem flags: brilha enquanto a mochila existir
+        pulso.intensidadeMaxima = 1.3f;
+        pulso.velocidade = 1f;
+
+        obj.SetActive(false);
+        return obj;
+    }
 
     // Bases (a parte que bloqueia quem anda) dos objetos que antes não tinham colisão, medidas na própria arte:
     //   tronco caído (Props/tronco, 1,9 m): o corpo do tronco encostado no chão
